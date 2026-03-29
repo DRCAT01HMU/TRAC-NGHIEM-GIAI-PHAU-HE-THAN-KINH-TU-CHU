@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRẮC NGHIỆM GIẢI PHẪU HỆ THẦN KINH TỰ CHỦ</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #6ee7b7; border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #10b981; }
+        .option-transition { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        const rawQuizData = `
+CÂU HỎI TRẮC NGHIỆM GIẢI PHẪU HỆ THẦN KINH TỰ CHỦ
+TEAMDRCAT
+Tài liệu được biên soạn dựa trên kiến thức chuẩn Y HÀ NỘI
+
+Phần I: Các Khái Niệm Của Hệ Thần Kinh Tự Chủ 
+Câu 2. Hệ thần kinh tự chủ chi phối cho các cấu trúc nào sau đây?
+A. Cơ vân, da và các khớp
+B. Cơ trơn, cơ tim và các tuyến
+C. Chỉ có cơ tim và các tuyến ngoại tiết
+D. Chỉ có cơ trơn trong thành mạch máu
+Đáp án: B
+Giải thích: Hệ thần kinh tự chủ chi phối vận động cho cơ trơn, cơ tim và tế bào tuyến ở các nội tạng, cơ trơn mống mắt, cơ thể mi, cơ dựng lông, tuyến mồ hôi và cơ trơn thành mạch máu. Cơ vân thuộc sự chi phối của hệ thần kinh thân thể.
+Câu 3. Đặc điểm nào sau đây là sự khác biệt cơ bản giữa đường vận động của hệ thần kinh tự chủ và hệ thần kinh thân thể?
+A. Hệ thần kinh tự chủ sử dụng nơron cảm giác, còn hệ thân thể thì không.
+B. Đường vận động của hệ thần kinh tự chủ có ít nhất 2 nơron (trước hạch và sau hạch).
+C. Hệ thần kinh thân thể có các sợi không myelin, còn hệ tự chủ chỉ có sợi myelin.
+D. Vận động của hệ thần kinh tự chủ luôn luôn là kích thích, không bao giờ ức chế.
+Đáp án: B
+Giải thích: Con đường vận động của thần kinh tự chủ có ít nhất 2 nơron: nơron trước hạch và nơron sau hạch. Trong khi đó, nơron vận động của thần kinh thân thể có nhánh trục đi thẳng từ thần kinh trung ương tới cơ vân mà không qua hạch.
+Câu 4. Nơron trước hạch của hệ thần kinh tự chủ có thân nằm ở đâu?
+A. Hạch tự chủ ngoại vi
+B. Hạch rễ sau
+C. Nhân tự chủ ở thân não hoặc tủy sống
+D. Vỏ não vận động
+Đáp án: C
+Giải thích: Thân của nơron thứ nhất, hay nơron trước hạch, nằm ở các nhân tự chủ trong thân não hoặc tủy sống. Nhánh trục của nó (sợi trước hạch) đi tới synap với nơron sau hạch tại một hạch tự chủ ngoại vi.
+Câu 5. Nơron sau hạch của hệ thần kinh tự chủ có thân nằm ở đâu?
+A. Sừng trước tủy sống
+B. Hạch tự chủ ngoại vi
+C. Nhân tự chủ ở thân não
+D. Vỏ não cảm giác
+Đáp án: B
+Giải thích: Thân của nơron thứ hai, hay nơron sau hạch, nằm ở các hạch tự chủ ngoại vi. Nhánh trục của nó (sợi sau hạch) đi tới các tế bào thi hành như cơ trơn, cơ tim và tuyến.
+Câu 6. Hệ thần kinh tự chủ được chia thành mấy phần chính?
+A. 1 phần: Giao cảm
+B. 2 phần: Giao cảm và Đối giao cảm
+C. 3 phần: Giao cảm, Đối giao cảm và Thần kinh ruột
+D. 4 phần: Giao cảm, Đối giao cảm, Thần kinh ruột và Thần kinh tạng
+Đáp án: C
+Giải thích: Dựa vào chức năng và cấu trúc, hệ thần kinh tự chủ được chia thành hai phần chính là phần giao cảm và phần đối giao cảm. Phần thứ ba, chỉ có ở thành ống tiêu hóa, là hệ thần kinh ruột.
+Câu 7. Khái niệm "chi phối kép" có nghĩa là gì?
+A. Một cơ quan được chi phối bởi cả nơron vận động và nơron cảm giác.
+B. Một cơ quan nhận xung động từ cả phần giao cảm và phần đối giao cảm.
+C. Một nơron trước hạch synap với hai nơron sau hạch.
+D. Một cơ quan được chi phối bởi hai dây thần kinh sọ khác nhau.
+Đáp án: B
+Giải thích: Hầu hết các cơ quan được chi phối kép, tức là chúng nhận được các xung động đến từ cả các nơron giao cảm và đối giao cảm. Tác dụng của hai phần này thường đối kháng nhau nhưng cân bằng để đảm bảo hoạt động bình thường của cơ quan.
+Câu 8. Cấu trúc nào được coi là trung tâm kiểm soát và tích hợp quan trọng nhất của hệ thần kinh tự chủ?
+A. Đồi thị
+B. Vỏ não trước trán
+C. Cấu tạo lưới
+D. Hạ đồi thị
+Đáp án: D
+Giải thích: Hạ đồi thị được cho là trung tâm kiểm soát và tích hợp quan trọng của hệ thần kinh tự chủ. Nó tiếp nhận thông tin từ nhiều nguồn và phóng chiếu tới các nhân tự chủ ở thân não và tủy sống, qua đó điều hòa các chức năng tự chủ.
+Câu 9. Tại sao tác động của hệ thần kinh tự chủ thường có tính chất lan tỏa rộng?
+A. Do sợi sau hạch rất dài.
+B. Do chất dẫn truyền thần kinh được giải phóng vào máu.
+C. Do một nơron trước hạch synap với nhiều nơron sau hạch.
+D. Do tất cả các hạch tự chủ đều được kết nối với nhau.
+Đáp án: C
+Giải thích: Một nơron trước hạch có thể phân nhánh và synap với nhiều nơron sau hạch. Cơ chế khuếch đại tín hiệu này làm cho tác động của hệ thần kinh tự chủ, đặc biệt là hệ giao cảm, có tính chất lan tỏa rộng.
+Câu 10. Sợi trước hạch thường có đặc điểm nào sau đây?
+A. Không có myelin và ngắn
+B. Có myelin và đi từ hạch đến cơ quan
+C. Có myelin và đi từ TKTW đến hạch
+D. Không có myelin và đi từ TKTW đến hạch
+Đáp án: C
+Giải thích: Các sợi trước hạch là nhánh trục của các nơron có thân trong TKTW (não, tủy sống), chúng được bọc myelin (nhóm B) và đi đến các hạch tự chủ để synap với nơron sau hạch.
+Câu 11. Sợi sau hạch thường có đặc điểm nào sau đây?
+A. Không có myelin và đi từ hạch đến cơ quan đích
+B. Có myelin và đi từ hạch đến cơ quan đích
+C. Không có myelin và đi từ TKTW đến hạch
+D. Có myelin và đi từ TKTW đến hạch
+Đáp án: A
+Giải thích: Các sợi sau hạch là nhánh trục của các nơron có thân trong hạch tự chủ. Chúng thường không có myelin và đi từ hạch đến các cơ quan thi hành (cơ trơn, cơ tim, tuyến).
+Câu 12. Mặc dù được gọi là "tự chủ", hệ thần kinh này vẫn chịu ảnh hưởng từ các cấu trúc não cao cấp, đặc biệt trong đáp ứng với:
+A. Cảm giác đau thân thể
+B. Cảm xúc và môi trường bên ngoài
+C. Vận động có ý thức
+D. Phản xạ gân xương
+Đáp án: B
+Giải thích: Hoạt động của hệ thần kinh tự chủ có thể bị thay đổi bởi các ảnh hưởng từ các tầng chức năng cao cấp của não như hệ viền và vỏ não, đặc biệt là trong các đáp ứng với cảm xúc (sợ hãi, lo lắng) và với môi trường bên ngoài.
+Câu 13. Hệ thần kinh tạng khác với hệ thần kinh tự chủ ở điểm nào?
+A. Hệ thần kinh tạng chỉ chi phối cho tạng trong ổ bụng.
+B. Hệ thần kinh tạng bao gồm cả các sợi cảm giác tạng.
+C. Hệ thần kinh tạng không có phần giao cảm.
+D. Hệ thần kinh tạng chỉ có ở động vật có xương sống.
+Đáp án: B
+Giải thích: Khái niệm thần kinh tự chủ chủ yếu đề cập đến phần vận động (ly tâm). Trong khi đó, thần kinh tạng bao gồm cả các sợi vận tạng và các sợi cảm tạng.
+Câu 14. Tác dụng đối kháng giữa phần giao cảm và đối giao cảm trên một cơ quan nhằm mục đích gì?
+A. Gây ra tình trạng bệnh lý cho cơ quan.
+B. Đảm bảo hoạt động bình thường và cân bằng của cơ quan.
+C. Làm cho một hệ luôn chiếm ưu thế hơn hệ còn lại.
+D. Ngăn chặn hoàn toàn hoạt động của cơ quan.
+Đáp án: B
+Giải thích: Tác dụng của hai phần trên một cơ quan tuy có tính đối kháng nhau nhưng chúng phối hợp một cách cân bằng để đảm bảo hoạt động sinh lý bình thường của cơ quan trong các điều kiện khác nhau của cơ thể.
+Câu 15. Cấu trúc nào sau đây KHÔNG thuộc sự chi phối trực tiếp của hệ thần kinh tự chủ?
+A. Cơ thắt đồng tử
+B. Cơ dựng lông
+C. Tuyến nước bọt mang tai
+D. Cơ nhị đầu cánh tay
+Đáp án: D
+Giải thích: Cơ nhị đầu cánh tay là một cơ vân (cơ xương), được chi phối bởi hệ thần kinh thân thể và hoạt động theo ý muốn. Các cấu trúc còn lại là cơ trơn hoặc tuyến, thuộc sự chi phối của hệ thần kinh tự chủ.
+ 
+Phần II: Hệ Thần Kinh Giao Cảm 
+Câu 16. Nguồn gốc trung ương của các nơron giao cảm trước hạch nằm ở đâu?
+A. Các nhân thần kinh sọ ở thân não
+B. Sừng bên chất xám tủy sống từ T1 đến L2/L3
+C. Sừng sau chất xám tủy sống từ C1 đến S5
+D. Các đoạn tủy cùng S2-S4
+Đáp án: B
+Giải thích: Nơron giao cảm trước hạch nằm ở cột nhân trung gian bên (sừng bên chất xám) của tủy sống, kéo dài từ đốt tủy ngực 1 (T1​) tới đốt tủy thắt lưng 2 hoặc 3 (L2​/L3​).
+Câu 17. Các hạch giao cảm được chia thành hai loại chính là:
+A. Hạch cạnh sống và hạch trước sống
+B. Hạch sọ và hạch cùng
+C. Hạch cảm giác và hạch vận động
+D. Hạch trên và hạch dưới
+Đáp án: A
+Giải thích: Các hạch giao cảm bao gồm các hạch cạnh sống nằm trong hai thân giao cảm và các hạch trước sống nằm trước cột sống và động mạch chủ.
+Câu 18. Hạch sao được tạo thành bởi sự kết hợp của hạch nào?
+A. Hạch cổ trên và hạch cổ giữa
+B. Hạch cổ dưới và hạch ngực 1
+C. Hạch ngực 12 và hạch thắt lưng 1
+D. Hạch cổ giữa và hạch ngực 1
+Đáp án: B
+Giải thích: Hạch cổ dưới thường kết hợp với hạch ngực 1 để tạo thành hạch cổ - ngực, hay còn gọi là hạch sao.
+Câu 19. Nhánh thông trắng chứa loại sợi thần kinh nào và có ở đoạn tủy nào?
+A. Sợi sau hạch không myelin, có ở tất cả các đoạn tủy
+B. Sợi trước hạch có myelin, có ở tất cả các đoạn tủy
+C. Sợi sau hạch không myelin, chỉ có ở đoạn T1-L2
+D. Sợi trước hạch có myelin, chỉ có ở đoạn T1-L2/L3
+Đáp án: D
+Giải thích: Nhánh thông trắng chứa các sợi giao cảm trước hạch có myelin. Chúng chỉ tồn tại ở các mức tủy có nguyên ủy giao cảm, tức là từ T1 đến L2 hoặc L3, nối thần kinh sống với thân giao cảm.
+Câu 20. Nhánh thông xám chứa loại sợi thần kinh nào và có đặc điểm gì?
+A. Sợi trước hạch có myelin, nối thần kinh sống với hạch giao cảm
+B. Sợi sau hạch không có myelin, nối hạch giao cảm với tất cả các thần kinh sống
+C. Sợi cảm giác tạng, đi từ tạng về tủy sống
+D. Sợi đối giao cảm, đi đến các tạng
+Đáp án: B
+Giải thích: Nhánh thông xám chứa các sợi giao cảm sau hạch không có myelin. Chúng đi từ các hạch của thân giao cảm để gia nhập vào tất cả các thần kinh sống, qua đó chi phối cho mạch máu, tuyến mồ hôi và cơ dựng lông ở thành cơ thể và các chi.
+Câu 21. Sau khi đi vào thân giao cảm, một sợi trước hạch có thể đi theo con đường nào sau đây, NGOẠI TRỪ?
+A. Synap ngay tại hạch tương ứng với mức đi vào.
+B. Đi lên hoặc đi xuống trong thân giao cảm để synap ở một hạch khác.
+C. Đi xuyên qua thân giao cảm không synap để tạo thành thần kinh tạng.
+D. Đi ngược lại theo nhánh thông trắng để về lại rễ trước thần kinh sống.
+Đáp án: D
+Giải thích: Sợi trước hạch sau khi vào thân giao cảm qua nhánh thông trắng có 3 khả năng: (1) synap tại hạch cùng mức, (2) đi lên/xuống để synap ở hạch khác, hoặc (3) đi xuyên qua để đến hạch trước sống. Chúng không đi ngược lại theo nhánh thông trắng.
+Câu 22. Các thần kinh tạng lớn, bé và dưới cùng có nguồn gốc từ đâu và tận cùng ở đâu?
+A. Từ các hạch giao cảm cổ, tận cùng ở đám rối tim.
+B. Từ các hạch giao cảm ngực, đi qua cơ hoành và tận cùng ở các hạch trước sống (thân tạng, chủ thận).
+C. Từ các hạch giao cảm thắt lưng, tận cùng ở đám rối hạ vị.
+D. Từ các hạch giao cảm cùng, tận cùng ở các tạng chậu hông.
+Đáp án: B
+Giải thích: Các thần kinh tạng ngực (lớn, bé, dưới cùng) tách ra từ phần ngực của thân giao cảm (các hạch T5-T12), đi xuống, xuyên qua cơ hoành và tận cùng ở các hạch trước sống như hạch thân tạng, hạch chủ thận và hạch mạc treo tràng trên để chi phối cho các tạng bụng.
+Câu 23. Chất dẫn truyền thần kinh được giải phóng tại synap giữa nơron trước hạch và nơron sau hạch của hệ giao cảm là gì?
+A. Noradrenaline
+B. Dopamine
+C. Serotonin
+D. Acetylcholine
+Đáp án: D
+Giải thích: Tại tất cả các hạch tự chủ, bao gồm cả hạch giao cảm và đối giao cảm, chất trung gian dẫn truyền thần kinh từ nơron trước hạch đến nơron sau hạch là acetylcholine.
+Câu 24. Chất dẫn truyền thần kinh được giải phóng ở hầu hết các đầu tận cùng của sợi giao cảm sau hạch là gì?
+A. Acetylcholine
+B. Noradrenaline 
+C. Epinephrine
+D. Histamine
+Đáp án: B
+Giải thích: Chất trung gian dẫn truyền được giải phóng ra ở hầu hết các nhánh trục sau hạch của hệ giao cảm là noradrenaline. Vì vậy, hệ giao cảm còn được gọi là hệ noradrenergic.
+Câu 25. Trường hợp ngoại lệ nào mà sợi giao cảm sau hạch lại giải phóng Acetylcholine?
+A. Chi phối cho cơ tim
+B. Chi phối cho tuyến mồ hôi
+C. Chi phối cho cơ giãn đồng tử
+D. Chi phối cho mạch máu ở cơ vân
+Đáp án: B
+Giải thích: Một ngoại lệ quan trọng là các sợi giao cảm sau hạch chi phối cho tuyến mồ hôi lại giải phóng acetylcholine làm chất dẫn truyền thần kinh. Về mặt giải phẫu chúng là giao cảm, nhưng về mặt chức năng (cholinergic) lại giống đối giao cảm.
+Câu 26. Gắn Noradrenaline vào thụ thể α1 adrenergic gây ra tác dụng gì?
+A. Giãn phế quản
+B. Tăng nhịp tim
+C. Co mạch máu ở da và nội tạng
+D. Giãn mạch máu ở cơ xương
+Đáp án: C
+Giải thích: Các receptor alpha (α) có trên bề mặt sợi cơ trơn ở các mạch máu của da và các nội tạng. Khi noradrenaline gắn vào, chúng gây co cơ, dẫn đến co mạch ở các khu vực này.
+Câu 27. Kích thích thụ thể β1 adrenergic gây ra tác dụng chủ yếu ở đâu?
+A. Phế quản, gây giãn phế quản
+B. Tim, gây tăng nhịp tim và tăng lực co bóp
+C. Mạch máu ở da, gây co mạch
+D. Cơ thắt đường tiêu hóa, gây co thắt
+Đáp án: B
+Giải thích: Các receptor beta (β), cụ thể là β1, có mặt nhiều trên các sợi cơ tim ở mô dẫn nhịp và ở các tâm thất. Kích thích chúng làm tăng tần số và lực co của tim.
+Câu 28. Kích thích thụ thể β2 adrenergic gây ra tác dụng gì?
+A. Co đồng tử
+B. Tăng tiết dịch vị
+C. Giãn phế quản và giãn mạch ở cơ xương
+D. Co cơ tử cung
+Đáp án: C
+Giải thích: Các receptor β2 có mặt trên các sợi cơ trơn ở phế quản và ở các mạch máu của cơ bám xương. Khi được kích thích, chúng gây giãn cơ trơn, dẫn đến giãn phế quản và giãn mạch ở cơ xương, tăng cung cấp oxy và máu cho hoạt động thể chất.
+Câu 29. Hạch giao cảm nào chi phối chủ yếu cho các cấu trúc ở vùng đầu-cổ?
+A. Hạch thân tạng
+B. Hạch cổ trên
+C. Hạch mạc treo tràng dưới
+D. Hạch sao
+Đáp án: B
+Giải thích: Các sợi sau hạch chi phối cho cơ trơn và tuyến ở vùng đầu-cổ xuất phát chủ yếu từ hạch cổ trên, đi theo các thần kinh động mạch cảnh trong và cảnh ngoài để đến đích.
+Câu 30. Hệ giao cảm có phân bố rộng hơn hệ đối giao cảm vì ngoài các tạng, nó còn chi phối cho các cấu trúc nào mà hệ đối giao cảm không có?
+A. Tim và phổi
+B. Tuyến nước bọt và tuyến lệ
+C. Tuyến mồ hôi, cơ dựng lông và mạch máu ở thành cơ thể, các chi
+D. Dạ dày và ruột non
+Đáp án: C
+Giải thích: Thần kinh giao cảm có phân bố rộng hơn vì ngoài việc chi phối các tạng giống như hệ đối giao cảm, nó còn chi phối cho các tuyến mồ hôi, các cơ dựng lông và các mạch máu trên thành cơ thể và các chi, những nơi mà hệ đối giao cảm không đến.
+Câu 31. So với hệ đối giao cảm, sợi trước hạch và sau hạch của hệ giao cảm có đặc điểm chiều dài như thế nào?
+A. Sợi trước hạch dài, sợi sau hạch ngắn
+B. Sợi trước hạch ngắn, sợi sau hạch dài
+C. Cả hai sợi đều ngắn
+D. Cả hai sợi đều dài
+Đáp án: B
+Giải thích: Do các hạch giao cảm (cạnh sống, trước sống) nằm gần tủy sống và xa cơ quan đích, nên sợi trước hạch đi từ tủy sống đến hạch sẽ ngắn, còn sợi sau hạch đi từ hạch đến cơ quan sẽ dài.
+Câu 32. Hạch nào sau đây KHÔNG phải là hạch trước sống?
+A. Hạch thân tạng 
+B. Hạch mạc treo tràng trên 
+C. Hạch cổ trên 
+D. Hạch mạc treo tràng dưới
+Đáp án: C
+Giải thích: Hạch cổ trên là một hạch cạnh sống, thuộc chuỗi hạch của thân giao cảm. Các hạch thân tạng, mạc treo tràng trên và mạc treo tràng dưới là các hạch trước sống, nằm trước động mạch chủ.
+Câu 33. Thần kinh tạng lớn chủ yếu bắt nguồn từ các hạch giao cảm ngực nào?
+A. T1 - T4
+B. T5 - T9
+C. T9 - T10
+D. T11 - T12
+Đáp án: B
+Giải thích: Thần kinh tạng lớn được tạo thành từ các sợi trước hạch đi ra từ các hạch ngực 5 đến 9 (T5-T9) của thân giao cảm.
+Câu 34. Chức năng "Tấn công hay Bỏ chạy" của hệ giao cảm KHÔNG bao gồm hoạt động nào sau đây?
+A. Tăng nhịp tim và huyết áp
+B. Giãn đồng tử
+C. Tăng hoạt động tiêu hóa và tiết dịch vị
+D. Hướng dòng máu đến các cơ xương
+Đáp án: C
+Giải thích: Trong trạng thái "Tấn công hay Bỏ chạy", hệ giao cảm sẽ ưu tiên các chức năng cần thiết cho sự sống còn như tăng cường hoạt động tim mạch, hô hấp và cơ bắp. Đồng thời, nó sẽ ức chế các hoạt động không cần thiết ngay lúc đó như tiêu hóa.
+Câu 35. Tác động của hệ giao cảm có tính lan tỏa và kéo dài hơn hệ đối giao cảm. Một trong những lý do là:
+A. Acetylcholine bị thủy phân rất nhanh.
+B. Noradrenaline bị bất hoạt chậm hơn so với Acetylcholine.
+C. Sợi giao cảm sau hạch có myelin.
+D. Mỗi nơron trước hạch chỉ synap với một nơron sau hạch.
+Đáp án: B
+Giải thích: Noradrenaline được giải phóng ra ở tận cùng sợi sau hạch bị bất hoạt chủ yếu bằng cách bị thu hồi lại vào đầu tận cùng sợi trục, đây là một quá trình chậm chạp hơn so với sự thủy phân acetylcholine bằng enzyme. Điều này góp phần làm cho tác động của hệ giao cảm kéo dài hơn.
+ 
+Tình huống lâm sàng
+Câu 36. Một bệnh nhân nam 60 tuổi, nghiện thuốc lá nặng, đến khám vì đau vai phải và ho dai dẳng. Khám lâm sàng phát hiện sụp mi mắt phải, co đồng tử mắt phải và giảm tiết mồ hôi ở nửa mặt phải. Hình ảnh X-quang ngực cho thấy một khối u ở đỉnh phổi phải. Cấu trúc thần kinh nào có khả năng bị khối u chèn ép nhất?
+A. Thần kinh lang thang (X) phải
+B. Hạch cổ trên phải
+C. Hạch cổ - ngực (hạch sao) phải
+D. Thần kinh hoành phải
+Đáp án: C
+Giải thích: Bệnh nhân có tam chứng kinh điển của Hội chứng Horner: sụp mi, co đồng tử và không tiết mồ hôi ở cùng một bên mặt. Hội chứng này xảy ra do tổn thương đường đi của các sợi giao cảm đến đầu-cổ. Một khối u ở đỉnh phổi (khối u Pancoast) có vị trí giải phẫu rất gần với hạch cổ - ngực (hạch sao), là nơi các sợi giao cảm đi qua. Sự chèn ép của khối u vào hạch này gây ra các triệu chứng trên.
+Câu 37. Để điều trị tình trạng tăng tiết mồ hôi tay nặng, phẫu thuật viên có thể thực hiện cắt bỏ một phần của cấu trúc nào sau đây?
+A. Thân giao cảm ngực
+B. Thần kinh lang thang
+C. Các nhánh thông xám ở cổ
+D. Hạch thân tạng
+Đáp án: A
+Giải thích: Sự tiết mồ hôi được chi phối bởi các sợi giao cảm sau hạch (mặc dù chúng giải phóng acetylcholine). Các sợi giao cảm trước hạch chi phối cho chi trên xuất phát từ các đoạn tủy ngực trên. Do đó, phẫu thuật cắt bỏ thân giao cảm ngực ở các mức T2-T3 có thể làm gián đoạn đường truyền tín hiệu này và điều trị hiệu quả chứng tăng tiết mồ hôi tay.
+Câu 38. Một bệnh nhân bị hen phế quản và tăng huyết áp cần dùng thuốc. Loại thuốc nào sau đây là lựa chọn AN TOÀN NHẤT cho bệnh nhân này?
+A. Propranolol (thuốc chẹn beta không chọn lọc)
+B. Salbutamol (thuốc chủ vận beta-2 chọn lọc)
+C. Phenylephrine (thuốc chủ vận alpha-1)
+D. Metoprolol (thuốc chẹn beta-1 chọn lọc)
+Đáp án: D
+Giải thích: Bệnh nhân cần điều trị tăng huyết áp nhưng phải tránh làm co thắt phế quản.
+· A. Propranolol chẹn cả β1 (ở tim) và β2 (ở phế quản), sẽ làm co thắt phế quản, gây nguy hiểm cho bệnh nhân hen.
+· B. Salbutamol dùng để điều trị hen (giãn phế quản) nhưng có thể làm tăng nhịp tim, không phù hợp để điều trị tăng huyết áp.
+· C. Phenylephrine gây co mạch, làm tăng huyết áp.
+· D. Metoprolol là thuốc chẹn β1 chọn lọc, chủ yếu tác động lên tim để giảm nhịp tim và huyết áp, ít ảnh hưởng đến thụ thể β2 ở phế quản, do đó an toàn hơn cho bệnh nhân hen.
+Câu 39. Sự chi phối của thần kinh giao cảm đến ống tiêu hóa có đặc điểm gì?
+A. Sợi sau hạch tận cùng trực tiếp trên cơ trơn và tế bào tuyến.
+B. Kích thích mạnh nhu động ruột và sự chế tiết.
+C. Sợi sau hạch tận cùng trên các nơron của hệ thần kinh ruột.
+D. Chỉ chi phối cho dạ dày và ruột non.
+Đáp án: C
+Giải thích: Một đặc điểm quan trọng trong chi phối của hệ giao cảm cho ống tiêu hóa là các sợi sau hạch không tận cùng trực tiếp trên các tế bào cơ trơn và tế bào tuyến, mà chúng synap với các nơron vận động (thường là ức chế) của hệ thần kinh ruột (đám rối Auerbach và Meissner).
+Câu 40. Thần kinh nào sau đây KHÔNG phải là một thần kinh tạng của hệ giao cảm?
+A. Thần kinh tạng lớn 
+B. Thần kinh tạng thắt lưng 
+C. Thần kinh tạng chậu hông 
+D. Thần kinh tạng bé 
+Đáp án: C
+Giải thích: Các thần kinh tạng lớn, bé, dưới cùng và thắt lưng là các thần kinh mang sợi giao cảm trước hạch. Ngược lại, các thần kinh tạng chậu hông lại mang các sợi ĐỐI GIAO CẢM trước hạch từ các đoạn tủy cùng S2-S4.
+Câu 41. Đám rối động mạch cảnh trong và đám rối động mạch cảnh ngoài được tạo thành bởi các sợi tỏa ra từ đâu?
+A. Hạch cổ trên
+B. Hạch cổ giữa
+C. Hạch cổ dưới
+D. Thần kinh lang thang
+Đáp án: A
+Giải thích: Các sợi giao cảm sau hạch từ hạch cổ trên tạo thành các thần kinh động mạch cảnh trong và thần kinh động mạch cảnh ngoài, từ đó tỏa ra thành các đám rối cảnh đi kèm theo các động mạch này và các nhánh của chúng để chi phối cho các cấu trúc ở đầu.
+Câu 42. Chi phối giao cảm cho tuyến thượng thận có gì đặc biệt?
+A. Sợi sau hạch rất dài.
+B. Sợi trước hạch đi thẳng đến tủy thượng thận mà không qua hạch.
+C. Chỉ có sợi đối giao cảm chi phối.
+D. Sử dụng Serotonin làm chất dẫn truyền.
+Đáp án: B
+Giải thích: Chi phối giao cảm cho tủy thượng thận là một trường hợp độc đáo. Các sợi giao cảm trước hạch (xuất phát từ tủy sống ngực) đi qua thân giao cảm và hạch thân tạng mà không synap, chúng đi thẳng đến tủy thượng thận. Tại đây, chúng synap trực tiếp với các tế bào ưa crom, vốn được coi là các nơron sau hạch đã biến đổi. Các tế bào này sẽ giải phóng adrenaline và noradrenaline vào máu.
+Câu 43. Trong trường hợp cung cấp thần kinh giao cảm cho thành cơ thể và các chi, các sợi sau hạch được phân phối chủ yếu qua đường nào?
+A. Các thần kinh tạng
+B. Các nhánh thông xám và các thần kinh sống
+C. Các nhánh tim cổ
+D. Đi trực tiếp từ tủy sống
+Đáp án: B
+Giải thích: Để chi phối cho mạch máu, cơ dựng lông và tuyến mồ hôi ở thành cơ thể và các chi, các sợi trước hạch synap tại các hạch của thân giao cảm. Từ đó, các sợi sau hạch đi qua các nhánh thông xám để gia nhập vào các thần kinh sống và được phân phối theo sự phân bố của các thần kinh này.
+Câu 44. Hạch mạc treo tràng trên nhận các sợi giao cảm trước hạch chủ yếu từ thần kinh nào?
+A. Thần kinh tạng lớn
+B. Thần kinh tạng bé
+C. Thần kinh tạng cùng
+D. Thần kinh lang thang
+Đáp án: B
+Giải thích: Các sợi trước hạch trong thần kinh tạng bé (từ T9-T10) và một phần thần kinh tạng dưới cùng đi đến và tận cùng ở hạch mạc treo tràng trên, từ đó chi phối cho các cấu trúc thuộc ruột giữa.
+Câu 45. Tác động của hệ giao cảm lên đồng tử mắt là gì?
+A. Co đồng tử
+B. Giãn đồng tử
+C. Không ảnh hưởng đến đồng tử
+D. Gây co giật đồng tử
+Đáp án: B
+Giải thích: Hệ giao cảm chi phối cơ giãn đồng tử. Khi kích thích, cơ này co lại, gây giãn đồng tử, giúp thu được nhiều ánh sáng hơn trong các tình huống cần cảnh giác cao độ.
+ 
+Phần III: Hệ Thần Kinh Đối Giao Cảm 
+Câu 46. Nguồn gốc trung ương của hệ thần kinh đối giao cảm là gì?
+A. Chỉ ở thân não
+B. Chỉ ở tủy sống ngực-thắt lưng
+C. Ở thân não (các nhân TK sọ III, VII, IX, X) và tủy sống cùng (S2-S4)
+D. Chỉ ở tủy sống cùng
+Đáp án: C
+Giải thích: Hệ đối giao cảm có nguồn gốc sọ-cùng. Phần sọ bao gồm các nơron trước hạch nằm trong các nhân của thần kinh sọ III, VII, IX và X. Phần cùng bao gồm các nơron trước hạch nằm trong các đoạn tủy S2, S3 và S4.
+Câu 47. So với hệ giao cảm, sợi trước hạch và sau hạch của hệ đối giao cảm có đặc điểm chiều dài như thế nào?
+A. Sợi trước hạch dài, sợi sau hạch ngắn
+B. Sợi trước hạch ngắn, sợi sau hạch dài
+C. Cả hai sợi đều ngắn
+D. Cả hai sợi đều dài
+Đáp án: A
+Giải thích: Do các hạch đối giao cảm nằm rất gần hoặc ngay trong thành của cơ quan đích, nên sợi trước hạch đi từ TKTW đến hạch sẽ rất dài, trong khi sợi sau hạch đi từ hạch đến tế bào thi hành lại rất ngắn.
+Câu 48. Các sợi đối giao cảm trước hạch trong thần kinh vận nhãn (III) xuất phát từ nhân nào và synap tại hạch nào?
+A. Nhân bọt trên, hạch chân bướm-khẩu cái
+B. Nhân vận nhãn phụ (Edinger-Westphal), hạch mi
+C. Nhân lưng thần kinh lang thang, hạch tai
+D. Nhân bọt dưới, hạch dưới hàm
+Đáp án: B
+Giải thích: Các sợi đối giao cảm trước hạch của thần kinh vận nhãn (III) bắt nguồn từ nhân vận nhãn phụ (Edinger-Westphal) ở trung não. Chúng đi theo thần kinh III đến hạch mi và synap tại đây.
+Câu 49. Sau khi rời hạch mi, các sợi đối giao cảm sau hạch chi phối cho cơ nào, gây ra tác dụng gì?
+A. Cơ giãn đồng tử, gây giãn đồng tử
+B. Cơ thể mi và cơ thắt đồng tử, gây điều tiết và co đồng tử
+C. Cơ nâng mi trên, gây mở mắt
+D. Các cơ ngoại nhãn, gây liếc mắt
+Đáp án: B
+Giải thích: Các sợi sau hạch từ hạch mi đi trong các thần kinh mi ngắn để tới chi phối cho cơ thể mi (tham gia vào sự điều tiết của thủy tinh thể) và cơ thắt đồng tử (gây co đồng tử).
+Câu 50. Các sợi đối giao cảm trước hạch chi phối cho tuyến lệ và các tuyến ở mũi, khẩu cái đi theo thần kinh nào và synap tại hạch nào?
+A. Thần kinh lưỡi, hạch dưới hàm
+B. Thần kinh đá bé, hạch tai
+C. Thần kinh đá lớn (nhánh của TK VII), hạch chân bướm-khẩu cái
+D. Thần kinh vận nhãn, hạch mi
+Đáp án: C
+Giải thích: Các sợi vận tiết tuyến lệ (từ nhân lệ tỵ, một phần của nhân bọt trên) đi trong thần kinh mặt (VII), tách ra nhánh đá lớn, hợp thành thần kinh ống chân bướm và đến synap tại hạch chân bướm-khẩu cái.
+Câu 51. Các sợi đối giao cảm trước hạch chi phối cho tuyến nước bọt dưới hàm và dưới lưỡi đi theo đường nào?
+A. Đi thẳng từ thần kinh mặt đến các tuyến.
+B. Đi theo thần kinh đá lớn đến hạch chân bướm-khẩu cái.
+C. Đi theo thừng nhĩ (nhánh của TK VII), gia nhập thần kinh lưỡi và đến các hạch dưới hàm, dưới lưỡi.
+D. Đi theo thần kinh lưỡi-hầu đến hạch tai.
+Đáp án: C
+Giải thích: Các sợi vận tiết cho tuyến dưới hàm và dưới lưỡi (từ nhân bọt trên) đi trong thần kinh mặt (VII), tách ra nhánh thừng nhĩ (chorda tympani), chạy qua hòm nhĩ, sau đó gia nhập vào thần kinh lưỡi (nhánh của V3) để đến synap tại hạch dưới hàm và hạch dưới lưỡi.
+Câu 52. Các sợi đối giao cảm trước hạch trong thần kinh lưỡi-hầu (IX) xuất phát từ nhân nào và chi phối cho tuyến nào?
+A. Nhân bọt trên, tuyến lệ
+B. Nhân bọt dưới, tuyến mang tai
+C. Nhân lưng thần kinh lang thang, tuyến giáp
+D. Nhân hoài nghi, tuyến ức
+Đáp án: B
+Giải thích: Các sợi vận tiết đối giao cảm cho tuyến mang tai xuất phát từ nhân bọt dưới ở hành não. Chúng đi theo thần kinh lưỡi-hầu (IX) và các nhánh của nó (nhánh nhĩ, thần kinh đá bé) để đến synap tại hạch tai.
+Câu 53. Thần kinh lang thang (X) KHÔNG chi phối đối giao cảm cho cấu trúc nào sau đây?
+A. Tim
+B. Phổi
+C. Đại tràng xuống và đại tràng sigma
+D. Dạ dày và ruột non
+Đáp án: C
+Giải thích: Thần kinh lang thang (X) chi phối đối giao cảm cho tất cả các tạng ở ngực và hầu hết các tạng ở bụng, bao gồm tim, phổi, thực quản, dạ dày, ruột non, đại tràng lên và đại tràng ngang (khoảng 2/3 gần). Phần đại tràng còn lại (1/3 xa đại tràng ngang, đại tràng xuống, đại tràng sigma) và các tạng chậu hông được chi phối bởi phần cùng (S2-S4) của hệ đối giao cảm.
+Câu 54. Tác động của hệ đối giao cảm lên tim là gì?
+A. Tăng nhịp tim và tăng lực co bóp tâm thất
+B. Làm chậm nhịp tim và ít ảnh hưởng đến lực co bóp tâm thất
+C. Gây giãn động mạch vành
+D. Chỉ chi phối cho tâm thất trái
+Đáp án: B
+Giải thích: Các nhánh tim của thần kinh lang thang làm chậm chu kỳ tim. Các sợi này phân bố chủ yếu quanh nút xoang-nhĩ và nút nhĩ-thất, do đó có tác động mạnh lên nhịp tim. Sự phân bố đến cơ tâm thất rất thưa thớt, nên nó ít có ảnh hưởng trực tiếp lên lực co bóp của tâm thất.
+Câu 55. Tác động của hệ đối giao cảm lên cây phế quản là gì?
+A. Gây giãn phế quản
+B. Gây co phế quản và tăng tiết dịch nhầy
+C. Không có tác động
+D. Chỉ tác động lên các phế quản lớn
+Đáp án: B
+Giải thích: Các nhánh phổi của thần kinh lang thang vận động cho các sợi cơ trơn của phế quản và tiểu phế quản, gây co thắt phế quản. Chúng cũng kích thích các tuyến trong đường hô hấp làm tăng tiết dịch.
+Câu 56. Nguồn gốc của các sợi đối giao cảm chi phối cho nửa trái đại tràng ngang, đại tràng xuống, bàng quang và cơ quan sinh dục là từ đâu?
+A. Thần kinh lang thang (X)
+B. Các hạch giao cảm thắt lưng
+C. Các đoạn tủy cùng S2-S4
+D. Các hạch mạc treo tràng dưới
+Đáp án: C
+Giải thích: Phần cùng của hệ đối giao cảm, xuất phát từ các nhân đối giao cảm cùng ở các đoạn tủy S2, S3, S4, tạo thành các thần kinh tạng chậu hông. Các thần kinh này chi phối cho các cấu trúc thuộc ruột sau (nửa trái đại tràng ngang, đại tràng xuống, sigma, trực tràng) và các tạng trong chậu hông (bàng quang, tử cung, cơ quan sinh dục).
+Câu 57. Kích thích đối giao cảm cùng (S2-S4) gây ra tác động nào sau đây?
+A. Co cơ thắt trong của bàng quang, giúp giữ nước tiểu.
+B. Co cơ thành bàng quang (cơ detrusor) và ức chế cơ thắt, gây tiểu tiện.
+C. Gây xuất tinh ở nam giới.
+D. Ức chế nhu động của trực tràng.
+Đáp án: B
+Giải thích: Các thần kinh tạng chậu hông (S2-S4) vận động cho cơ của thành bàng quang (cơ detrusor), làm nó co lại, đồng thời ức chế cơ thắt trong của bàng quang, dẫn đến quá trình tiểu tiện.
+Câu 58. Hạch nào sau đây KHÔNG phải là hạch đối giao cảm ở vùng đầu?
+A. Hạch mi 
+B. Hạch tai 
+C. Hạch chân bướm-khẩu cái 
+D. Hạch sao 
+Đáp án: D
+Giải thích: Hạch mi, hạch tai, hạch chân bướm-khẩu cái, và hạch dưới hàm là 4 hạch đối giao cảm chính ở vùng đầu-cổ. Hạch sao là một hạch GIAO CẢM, được tạo bởi sự hợp nhất của hạch cổ dưới và hạch ngực 1.
+Câu 59. Chất dẫn truyền thần kinh được giải phóng ở đầu tận cùng của sợi đối giao cảm sau hạch là gì?
+A. Noradrenaline
+B. Acetylcholine
+C. Dopamine
+D. Serotonin
+Đáp án: B
+Giải thích: Tại cơ quan đích, các sợi đối giao cảm sau hạch giải phóng acetylcholine, tác động lên các thụ thể Muscarinic. Do đó, hệ đối giao cảm còn được gọi là hệ cholinergic.
+Câu 60. Tác động của hệ đối giao cảm thường có tính chất khu trú, cục bộ. Lý do chính là gì?
+A. Sợi trước hạch rất ngắn.
+B. Tỷ lệ phân nhánh từ nơron trước hạch đến nơron sau hạch thấp (ít khuếch tán).
+C. Chất dẫn truyền là Noradrenaline.
+D. Các hạch nằm gần tủy sống.
+Đáp án: B
+Giải thích: Trái ngược với hệ giao cảm, ở hệ đối giao cảm, một nơron trước hạch thường chỉ synap với một vài nơron sau hạch. Sự khuếch tán tín hiệu thấp này, cùng với việc các hạch nằm ngay tại cơ quan đích, giúp cho tác động của hệ đối giao cảm có tính chính xác và khu trú cao trên từng cơ quan cụ thể.
+ 
+Tình huống lâm sàng
+Câu 61. Một bệnh nhân sau phẫu thuật cắt bỏ tuyến mang tai bị một biến chứng hiếm gặp gọi là hội chứng Frey, biểu hiện bằng việc đỏ mặt và đổ mồ hôi ở vùng da trên tuyến mang tai mỗi khi ăn. Nguyên nhân có khả năng nhất là gì?
+A. Tổn thương thần kinh mặt (VII).
+B. Sự tái phân bố sai lầm của các sợi đối giao cảm (từ TK IX) đến các tuyến mồ hôi ở da.
+C. Kích thích mạn tính hạch cổ trên.
+D. Tổn thương thần kinh sinh ba (V).
+Đáp án: B
+Giải thích: Trong quá trình lành thương sau phẫu thuật, các sợi đối giao cảm sau hạch (từ hạch tai, vốn đi đến tuyến mang tai để gây tiết nước bọt) đã mọc nhầm và kết nối với các tuyến mồ hôi và mạch máu ở vùng da bên trên (vốn được chi phối bởi thần kinh giao cảm). Kết quả là, mỗi khi có kích thích ăn uống (kích thích hệ đối giao cảm), thay vì chỉ tiết nước bọt, bệnh nhân còn bị đổ mồ hôi và đỏ mặt ở vùng đó.
+Câu 62. Một bệnh nhân bị liệt thần kinh mặt (VII) ngoại vi hoàn toàn bên phải. Triệu chứng nào sau đây KHÔNG được mong đợi ở bệnh nhân này?
+A. Mất vị giác 2/3 trước lưỡi phải.
+B. Khô mắt phải.
+C. Tăng nhạy cảm với âm thanh (hyperacusis) ở tai phải.
+D. Mất cảm giác đau và nhiệt ở mặt phải.
+Đáp án: D
+Giải thích: Liệt thần kinh mặt (VII) ngoại vi hoàn toàn ảnh hưởng đến tất cả các chức năng của nó: vận động (liệt cơ mặt), cảm giác chuyên biệt (mất vị giác 2/3 trước lưỡi qua thừng nhĩ), đối giao cảm (khô mắt qua nhánh đá lớn, khô miệng qua thừng nhĩ), và vận động cơ bàn đạp. Tuy nhiên, cảm giác đau và nhiệt ở mặt được chi phối bởi thần kinh sinh ba (V), không phải thần kinh mặt (VII).
+Câu 63. Một bệnh nhân bị tổn thương thần kinh vận nhãn (III) do phình động mạch thông sau. Khi khám mắt, dấu hiệu nào sau đây có khả năng được quan sát thấy nhất?
+A. Mắt lác trong, đồng tử co nhỏ.
+B. Mắt lác ngoài và xuống dưới, đồng tử giãn và không phản xạ với ánh sáng.
+C. Chỉ có sụp mi mắt.
+D. Mắt không thể liếc ra ngoài.
+Đáp án: B
+Giải thích: Thần kinh vận nhãn (III) chi phối cho hầu hết các cơ ngoại nhãn (trừ cơ chéo trên và thẳng ngoài), cơ nâng mi trên, và các sợi đối giao cảm gây co đồng tử. Khi bị liệt, mắt sẽ bị kéo ra ngoài và xuống dưới do hoạt động không bị đối kháng của cơ thẳng ngoài (TK VI) và cơ chéo trên (TK IV). Đồng thời, bệnh nhân sẽ bị sụp mi và giãn đồng tử do liệt các sợi đối giao cảm.
+Câu 64. Phẫu thuật cắt thần kinh lang thang trước đây được dùng để điều trị loét dạ dày tá tràng. Cơ sở sinh lý của phương pháp này là gì?
+A. Tăng cường sự co bóp của dạ dày.
+B. Giảm tiết acid dạ dày do thần kinh lang thang chi phối.
+C. Tăng cường tưới máu cho niêm mạc dạ dày.
+D. Ức chế hệ thần kinh giao cảm.
+Đáp án: B
+Giải thích: Thần kinh lang thang (X) có vai trò quan trọng trong việc kích thích các tế bào thành của dạ dày tiết ra acid clohydric. Bằng cách cắt các nhánh của thần kinh lang thang đến dạ dày, phẫu thuật này làm giảm sự tiết acid, giúp các vết loét có cơ hội lành lại.
+Câu 65. Một người đàn ông 70 tuổi bị phì đại lành tính tuyến tiền liệt, gây chèn ép vào niệu đạo. Ông ta thường phàn nàn về triệu chứng tiểu khó, dòng tiểu yếu. Thuốc chẹn alpha-1 (ví dụ: Tamsulosin) giúp cải thiện triệu chứng này bằng cách nào?
+A. Làm co cơ thành bàng quang.
+B. Làm giãn cơ trơn ở cổ bàng quang và tuyến tiền liệt.
+C. Ức chế thần kinh đối giao cảm.
+D. Làm teo nhỏ tuyến tiền liệt.
+Đáp án: B
+Giải thích: Mặc dù câu hỏi liên quan đến thuốc tác động lên hệ giao cảm, nó làm nổi bật sự tương tác chức năng. Cơ trơn ở cổ bàng quang và trong tuyến tiền liệt có nhiều thụ thể α1-adrenergic. Hệ giao cảm gây co các cơ này, làm cản trở dòng nước tiểu. Thuốc chẹn α1 làm giãn các cơ trơn này, giảm bớt sự tắc nghẽn và giúp bệnh nhân đi tiểu dễ dàng hơn.
+Câu 66. Các hạch đối giao cảm mà các sợi từ thần kinh lang thang (X) đến synap có vị trí ở đâu?
+A. Trong chuỗi hạch cạnh sống.
+B. Ở gần nguyên ủy các động mạch lớn trong ổ bụng.
+C. Trong 4 hạch riêng biệt ở vùng đầu (mi, tai,...).
+D. Trong thành của các cơ quan đích (tim, phổi, ruột).
+Đáp án: D
+Giải thích: Các sợi đối giao cảm trước hạch của thần kinh lang thang đi một quãng đường rất dài và chỉ synap tại các hạch nhỏ (hạch tận cùng) nằm phân bố rải rác ngay trong thành của các tạng mà chúng chi phối, ví dụ như trong các đám rối tim hoặc đám rối thần kinh ruột.
+Câu 67. Thừng nhĩ là nhánh của thần kinh nào và mang theo loại sợi gì?
+A. Nhánh của TK V, mang sợi cảm giác chung.
+B. Nhánh của TK IX, mang sợi vận động.
+C. Nhánh của TK VII, mang sợi đối giao cảm trước hạch và sợi vị giác.
+D. Nhánh của TK X, mang sợi đối giao cảm cho tim.
+Đáp án: C
+Giải thích: Thừng nhĩ là một nhánh quan trọng của thần kinh mặt (VII). Nó mang hai loại sợi chức năng: (1) các sợi đối giao cảm trước hạch từ nhân bọt trên đến các hạch dưới hàm/dưới lưỡi để chi phối tiết nước bọt, và (2) các sợi cảm giác vị giác từ 2/3 trước của lưỡi.
+Câu 68. Một bệnh nhân bị tổn thương thần kinh đá bé. Chức năng nào sau đây sẽ bị ảnh hưởng?
+A. Tiết nước mắt.
+B. Tiết nước bọt của tuyến dưới lưỡi.
+C. Tiết nước bọt của tuyến mang tai.
+D. Co đồng tử.
+Đáp án: C
+Giải thích: Thần kinh đá bé mang các sợi đối giao cảm trước hạch từ thần kinh lưỡi-hầu (IX) đến hạch tai. Từ hạch tai, các sợi sau hạch sẽ chi phối cho tuyến mang tai. Do đó, tổn thương thần kinh đá bé sẽ làm giảm hoặc mất khả năng tiết nước bọt của tuyến mang tai.
+Câu 69. Chức năng nào sau đây được thực hiện bởi phần cùng (S2-S4) của hệ đối giao cảm?
+A. Gây cương dương vật/âm vật.
+B. Gây xuất tinh.
+C. Co cơ thắt hậu môn ngoài.
+D. Ức chế hoạt động của đại tràng.
+Đáp án: A
+Giải thích: Các thần kinh tạng chậu hông (S2-S4) phân phối các sợi giãn mạch tới mô cương của dương vật và âm vật. Sự giãn mạch này làm tăng lưu lượng máu đến, gây ra hiện tượng cương cứng. Xuất tinh là một quá trình phức tạp hơn, chủ yếu do hệ giao cảm kiểm soát.
+Câu 70. "Nhân lệ tỵ" là tên gọi khác của phần nào của nhân bọt trên, chịu trách nhiệm chi phối cho cấu trúc nào?
+A. Phần dưới, chi phối tuyến dưới hàm.
+B. Phần trên, chi phối tuyến lệ.
+C. Phần giữa, chi phối tuyến dưới lưỡi.
+D. Toàn bộ nhân, chi phối tất cả các tuyến.
+Đáp án: B
+Giải thích: Phần trên của nhân bọt trên, nơi xuất phát các sợi đối giao cảm vận tiết cho tuyến lệ, còn được gọi là nhân lệ tỵ. Các sợi này đi theo nhánh đá lớn của thần kinh mặt.
+Câu 71. Các sợi đối giao cảm sau hạch có đặc điểm gì?
+A. Ngắn và có myelin
+B. Dài và có myelin
+C. Ngắn và thường không có myelin
+D. Dài và không có myelin
+Đáp án: C
+Giải thích: Do các hạch đối giao cảm nằm gần hoặc trong tạng đích, các sợi sau hạch chỉ cần đi một quãng đường rất ngắn để đến tế bào thi hành. Chúng thường không có bao myelin.
+Câu 72. Tác động của thần kinh lang thang lên dạ dày là gì?
+A. Ức chế tiết dịch vị và ức chế co bóp.
+B. Kích thích tiết dịch vị và kích thích co bóp, nhưng ức chế cơ thắt môn vị.
+C. Chỉ kích thích tiết dịch vị.
+D. Chỉ kích thích co bóp cơ thắt môn vị.
+Đáp án: B
+Giải thích: Các nhánh vị của thần kinh lang thang có tác dụng vận tiết (tăng tiết acid) và vận động cơ trơn của dạ dày (tăng co bóp để nhào trộn thức ăn), ngoại trừ cơ thắt môn vị, nơi nó có tác dụng ức chế (làm giãn) để cho phép thức ăn đi xuống tá tràng.
+Câu 73. Một bệnh nhân có khối u chèn ép vào lỗ châm chũm bên phải. Dấu hiệu nào sau đây có khả năng xảy ra nhất?
+A. Liệt toàn bộ nửa mặt phải, nhưng vị giác và tiết nước bọt bình thường.
+B. Liệt toàn bộ nửa mặt phải, mất vị giác và giảm tiết nước bọt.
+C. Chỉ mất vị giác và giảm tiết nước bọt, không liệt mặt.
+D. Chỉ khô mắt, các chức năng khác bình thường.
+Đáp án: A
+Giải thích: Thần kinh mặt (VII) thoát ra khỏi hộp sọ qua lỗ châm chũm. Tại vị trí này, các nhánh quan trọng như nhánh đến cơ bàn đạp, thừng nhĩ (mang sợi vị giác và đối giao cảm cho tuyến nước bọt) và nhánh đá lớn (mang sợi đối giao cảm cho tuyến lệ) đều đã tách ra ở phía trong của ống thần kinh mặt. Do đó, một tổn thương ngay tại lỗ châm chũm sẽ chỉ gây liệt vận động các cơ bám da mặt, trong khi các chức năng khác vẫn được bảo tồn.
+Câu 74. Các hạch đối giao cảm ở đầu (mi, tai, chân bướm-khẩu cái, dưới hàm) có đặc điểm chung là gì?
+A. Chúng chứa cả thân nơron cảm giác.
+B. Chúng là trạm dừng của cả sợi giao cảm và đối giao cảm.
+C. Chúng chỉ là trạm chuyển tiếp cho các sợi đối giao cảm.
+D. Chúng nhận sợi trước hạch từ thần kinh lang thang.
+Đáp án: C
+Giải thích: Những hạch này chỉ đơn thuần là những trạm chuyên tiếp của đường dẫn truyền đối giao cảm, nơi sợi trước hạch synap với sợi sau hạch. Mặc dù có các sợi giao cảm và cảm giác đi xuyên qua chúng, nhưng các sợi này không dừng lại để synap.
+Câu 75. Tác động của thần kinh lang thang lên ruột non và đại tràng lên là gì?
+A. Ức chế nhu động và ức chế tiết dịch.
+B. Kích thích nhu động, kích thích tiết dịch và co cơ thắt hồi-manh tràng.
+C. Kích thích nhu động, kích thích tiết dịch nhưng ức chế cơ thắt hồi-manh tràng.
+D. Không có tác động lên các cấu trúc này.
+Đáp án: C
+Giải thích: Tương tự như ở dạ dày, thần kinh lang thang kích thích hoạt động của ruột non và phần đầu của ruột già, bao gồm tăng co bóp áo cơ (nhu động) và tăng tiết dịch của các tuyến. Tuy nhiên, nó lại gây ức chế (làm giãn) cơ thắt hồi-manh tràng để cho phép chất chứa từ ruột non đi vào ruột già.
+ 
+Phần IV: Tổng Hợp
+Câu 76. Hệ thần kinh ruột ( ENS) bao gồm hai đám rối chính là:
+A. Đám rối tim và đám rối phổi
+B. Đám rối áo cơ ruột (Auerbach) và đám rối dưới niêm mạc (Meissner)
+C. Đám rối hạ vị trên và đám rối hạ vị dưới
+D. Đám rối thân tạng và đám rối mạc treo tràng trên
+Đáp án: B
+Giải thích: Hệ thần kinh ruột, còn được gọi là "bộ não thứ hai", nằm hoàn toàn trong thành ống tiêu hóa. Nó được cấu tạo bởi hai đám rối chính: đám rối áo cơ ruột nằm giữa lớp cơ dọc và cơ vòng, và đám rối dưới niêm mạc nằm trong lớp dưới niêm mạc.
+Câu 77. Chức năng chính của đám rối áo cơ ruột (Auerbach) là gì?
+A. Điều hòa sự tiết dịch của các tuyến ruột.
+B. Điều hòa sự co bóp của các lớp cơ, kiểm soát nhu động ruột.
+C. Cảm nhận thành phần hóa học trong lòng ruột.
+D. Điều hòa lưu lượng máu đến niêm mạc ruột.
+Đáp án: B
+Giải thích: Đám rối áo cơ ruột (Auerbach) nằm giữa hai lớp cơ trơn (vòng và dọc), do đó vai trò chính của nó là kiểm soát hoạt động vận động của ruột, bao gồm tần số và cường độ của các cơn co thắt nhu động.
+Câu 78. Hệ thần kinh ruột có thể hoạt động một cách tương đối độc lập với thần kinh trung ương là nhờ vào cấu trúc nào?
+A. Số lượng nơron rất lớn, tương đương tủy sống.
+B. Sự hiện diện của các cung phản xạ cục bộ (nơron cảm giác, nơron liên hợp, nơron vận động).
+C. Có hàng rào máu-não riêng.
+D. Được bao bọc bởi một lớp màng đặc biệt.
+Đáp án: B
+Giải thích: Hệ thần kinh ruột chứa đầy đủ các thành phần của một cung phản xạ hoàn chỉnh: các nơron cảm giác (nhận biết sự căng giãn, hóa chất), các nơron liên hợp (xử lý thông tin) và các nơron vận động (gây co cơ hoặc tiết dịch). Điều này cho phép nó điều khiển các hoạt động cơ bản như nhu động mà không cần sự chỉ huy trực tiếp từ não bộ hay tủy sống.
+Câu 79. Đường dẫn truyền của các sợi cảm giác ĐAU từ các tạng trong ổ bụng và ngực thường đi kèm với các sợi của hệ thần kinh nào?
+A. Hệ thần kinh đối giao cảm
+B. Hệ thần kinh giao cảm
+C. Hệ thần kinh thân thể
+D. Hệ thần kinh ruột
+Đáp án: B
+Giải thích: Có một nguyên tắc quan trọng: các sợi dẫn truyền cảm giác đau từ tạng (trừ các tạng vùng chậu hông) thường đi ngược theo đường của các sợi vận động giao cảm để về tủy sống. Thân nơron của chúng nằm ở hạch rễ sau của các thần kinh sống từ T1 đến L2.
+Câu 80. Đường dẫn truyền của các sợi cảm giác phục vụ cho các phản xạ sinh lý (ví dụ: cảm nhận huyết áp, độ bão hòa oxy) thường đi kèm với các sợi của hệ thần kinh nào?
+A. Hệ thần kinh đối giao cảm (chủ yếu qua TK IX và X)
+B. Hệ thần kinh giao cảm
+C. Hệ thần kinh thân thể
+D. Đi theo một đường riêng biệt hoàn toàn
+Đáp án: A
+Giải thích: Ngược lại với cảm giác đau, các thông tin cảm giác tạng phục vụ cho việc điều hòa chức năng sinh lý bình thường (không gây đau) thường được dẫn truyền về thần kinh trung ương theo đường của các sợi đối giao cảm, đặc biệt là qua thần kinh lưỡi-hầu (IX) và lang thang (X).
+Câu 81. Cơ chế của hiện tượng "đau quy chiếu" là gì?
+A. Sự lan tỏa của tín hiệu đau trong vỏ não.
+B. Sự kích thích các dây thần kinh lân cận tại vị trí tạng bị tổn thương.
+C. Sự hội tụ của các nơron cảm giác tạng và nơron cảm giác thân thể trên cùng một nơron ở sừng sau tủy sống.
+D. Sự nhầm lẫn của đồi thị trong việc xác định nguồn gốc của cơn đau.
+Đáp án: C
+Giải thích: Đau quy chiếu xảy ra vì các sợi thần kinh cảm giác từ một tạng (ví dụ: tim) và các sợi thần kinh cảm giác từ một vùng da (ví dụ: cánh tay trái) cùng đi vào một đoạn tủy sống và synap trên cùng một nhóm nơron thứ hai. Não bộ, vốn quen với việc nhận tín hiệu từ da hơn là từ tạng, sẽ "diễn giải" tín hiệu đau đó là đến từ vùng da tương ứng.
+Câu 82. Đám rối tim được tạo thành bởi sự kết hợp của các nhánh từ đâu?
+A. Chỉ từ thân giao cảm
+B. Chỉ từ thần kinh lang thang
+C. Từ cả thân giao cảm (các thần kinh tim) và thần kinh lang thang (các nhánh tim)
+D. Từ thần kinh hoành và các thần kinh gian sườn
+Đáp án: C
+Giải thích: Đám rối tim là một mạng lưới phức tạp nằm ở nền tim, được tạo thành bởi sự hòa trộn của các sợi giao cảm sau hạch (từ các hạch giao cảm cổ và ngực trên) và các sợi đối giao cảm trước hạch (từ thần kinh lang thang).
+Câu 83. Đám rối thân tạng, hay đám rối dương, KHÔNG nhận sợi từ nguồn nào sau đây?
+A. Thần kinh tạng lớn
+B. Thần kinh tạng bé
+C. Thần kinh lang thang
+D. Các thần kinh tạng chậu hông
+Đáp án: D
+Giải thích: Đám rối thân tạng, nằm quanh động mạch thân tạng, nhận các sợi giao cảm trước hạch từ các thần kinh tạng lớn và bé, và các sợi đối giao cảm trước hạch từ thần kinh lang thang (chủ yếu là thân lang thang sau). Các thần kinh tạng chậu hông chi phối cho các cấu trúc thấp hơn nhiều trong chậu hông và không tham gia vào đám rối thân tạng.
+Câu 84. Đám rối hạ vị trên và dưới chi phối cho các tạng trong chậu hông. Chúng chứa các sợi từ những nguồn nào?
+A. Chỉ có sợi giao cảm từ các thần kinh tạng thắt lưng và cùng.
+B. Chỉ có sợi đối giao cảm từ các thần kinh tạng chậu hông.
+C. Cả sợi giao cảm (từ TK tạng thắt lưng/cùng) và sợi đối giao cảm (từ TK tạng chậu hông).
+D. Chỉ có sợi từ thần kinh lang thang.
+Đáp án: C
+Giải thích: Các đám rối hạ vị là nơi hội tụ quan trọng của cả hai hệ. Chúng nhận các sợi giao cảm từ các thần kinh tạng thắt lưng và cùng (để chi phối mạch máu, cơ quan sinh dục trong quá trình xuất tinh) và các sợi đối giao cảm từ các thần kinh tạng chậu hông S2-S4 (để chi phối bàng quang, trực tràng, cương cứng).
+Câu 85. Trong phản xạ Hering-Breuer, sự căng giãn của phổi khi hít vào sẽ kích thích các thụ thể cảm giác của thần kinh nào, dẫn đến ức chế trung tâm hít vào?
+A. Thần kinh hoành
+B. Thần kinh lang thang (X)
+C. Thần kinh gian sườn
+D. Thân giao cảm
+Đáp án: B
+Giải thích: Khi hít vào, thành phế quản bị căng ra, kích thích các đầu tận cùng cảm giác của thần kinh lang thang (X). Tín hiệu này được truyền về nhân đơn độc ở hành não, sau đó ức chế trung tâm hít vào, giúp kết thúc động tác hít vào và bắt đầu thở ra một cách thụ động. Đây là một phản xạ bảo vệ, ngăn phổi không bị căng phồng quá mức.
+ 
+Tình huống lâm sàng
+Câu 86. Một trẻ sơ sinh nam, 3 ngày tuổi, chưa đi ngoài phân su, bụng chướng căng và nôn ra dịch mật. Chụp X-quang bụng cản quang cho thấy một đoạn đại tràng sigma bị teo hẹp và phần đại tràng bên trên thì giãn to (megacolon). Chẩn đoán có khả năng nhất là bệnh Hirschsprung. Bệnh này gây ra do sự bất thường bẩm sinh của cấu trúc nào?
+A. Sự phát triển của cơ trơn thành ruột.
+B. Sự tắc nghẽn cơ học trong lòng ruột.
+C. Sự thiếu vắng các hạch thần kinh của hệ thần kinh ruột ở đoạn cuối đại tràng.
+D. Sự hoạt động quá mức của thần kinh giao cảm.
+Đáp án: C
+Giải thích: Bệnh Hirschsprung là do sự thất bại trong quá trình di cư của các tế bào mào thần kinh (nguồn gốc của các nơron thần kinh ruột) đến đoạn cuối của ruột trong thời kỳ phôi thai. Hậu quả là đoạn ruột đó không có các đám rối Auerbach và Meissner. Thiếu các nơron ức chế, đoạn ruột này không thể giãn ra, gây co thắt liên tục và tạo ra một điểm tắc nghẽn chức năng.
+Câu 87. Một bệnh nhân nam 55 tuổi, bị tiểu đường lâu năm, đến khám vì đau ngực âm ỉ, cảm giác nặng ngực khi gắng sức, nhưng cơn đau không điển hình và không lan lên vai hay tay trái. Điện tâm đồ gắng sức cho thấy dấu hiệu thiếu máu cơ tim rõ rệt. Hiện tượng "đau thắt ngực không điển hình" này có thể được giải thích do biến chứng nào của bệnh tiểu đường?
+A. Bệnh lý thần kinh ngoại biên thân thể
+B. Bệnh lý thần kinh tự chủ 
+C. Bệnh lý võng mạc
+D. Bệnh lý thận
+Đáp án: B
+Giải thích: Bệnh tiểu đường lâu năm có thể gây tổn thương các sợi thần kinh nhỏ, bao gồm cả các sợi cảm giác tạng đi kèm hệ tự chủ. Bệnh lý thần kinh tự chủ tim mạch có thể làm hỏng các đường dẫn truyền cảm giác đau từ tim, dẫn đến bệnh nhân bị thiếu máu cơ tim (nhồi máu) mà không có triệu chứng đau ngực điển hình (nhồi máu cơ tim thầm lặng) hoặc chỉ có các triệu chứng rất mơ hồ.
+Câu 88. Một bệnh nhân bị sỏi kẹt ở niệu quản phải, gây ra cơn đau quặn thận. Cơn đau này có xu hướng lan (quy chiếu) đến vùng nào?
+A. Vùng thượng vị
+B. Vùng quanh rốn
+C. Vùng hạ sườn phải và lưng
+D. Vùng bẹn và cơ quan sinh dục ngoài cùng bên
+Đáp án: D
+Giải thích: Niệu quản được chi phối cảm giác bởi các sợi đi về các đoạn tủy T10-L2. Vùng da tương ứng với các đoạn tủy này bao gồm vùng lưng-hông, và đặc biệt là lan xuống vùng bẹn và cơ quan sinh dục ngoài (bìu ở nam, môi lớn ở nữ) cùng bên. Đây là một ví dụ kinh điển của đau quy chiếu.
+Câu 89. Một bệnh nhân nam 65 tuổi trải qua phẫu thuật cắt bỏ toàn bộ trực tràng và tuyến tiền liệt do ung thư. Sau phẫu thuật, ông ta bị rối loạn cương dương và không thể xuất tinh. Tổn thương cấu trúc thần kinh nào trong lúc phẫu thuật có khả năng cao nhất gây ra các biến chứng này?
+A. Thần kinh đùi
+B. Đám rối thắt lưng
+C. Các đám rối hạ vị (chậu hông)
+D. Thần kinh bịt
+Đáp án: C
+Giải thích: Các đám rối hạ vị (trên và dưới) nằm ngay trong vùng phẫu trường của các phẫu thuật vùng chậu sâu như cắt trực tràng hay tuyến tiền liệt. Các đám rối này chứa cả sợi đối giao cảm (từ S2-S4, cần cho sự cương cứng) và sợi giao cảm (từ các TK tạng thắt lưng/cùng, cần cho sự xuất tinh). Tổn thương không thể tránh khỏi của các đám rối này trong phẫu thuật là nguyên nhân hàng đầu gây ra rối loạn chức năng sinh dục và tiết niệu sau mổ.
+Câu 90. Cảm giác đầy của bàng quang được truyền về thần kinh trung ương chủ yếu qua đường nào để chúng ta có ý thức muốn đi tiểu?
+A. Thần kinh lang thang (X)
+B. Các thần kinh tạng ngực
+C. Các thần kinh tạng chậu hông (S2-S4) và các dải tủy-đồi thị
+D. Thần kinh sinh ba (V)
+Đáp án: C
+Giải thích: Cảm giác căng, đầy của bàng quang và trực tràng được các sợi cảm giác tạng đi theo các thần kinh tạng chậu hông truyền về các đoạn tủy cùng S2-S4. Từ đây, thông tin được các dải tủy-đồi thị và tủy-lưới truyền lên các trung tâm cao hơn ở thân não và vỏ não, giúp chúng ta nhận thức được cảm giác đầy và có ý muốn đi tiểu.
+Câu 91. Phản xạ điều hòa huyết áp khi thay đổi tư thế (ví dụ: từ nằm sang đứng) được khởi phát bởi sự thay đổi áp lực mà các thụ thể cảm áp nhận biết. Các thụ thể này nằm chủ yếu ở đâu?
+A. Cung động mạch chủ và xoang cảnh
+B. Động mạch phổi và tĩnh mạch chủ
+C. Tâm nhĩ phải và tâm thất trái
+D. Động mạch thận và động mạch mạc treo
+Đáp án: A
+Giải thích: Các thụ thể cảm nhận áp lực quan trọng nhất cho việc điều hòa huyết áp toàn thân nằm ở cung động mạch chủ (được chi phối cảm giác bởi TK X) và xoang động mạch cảnh (được chi phối cảm giác bởi TK IX). Thông tin từ đây được truyền về hành não để điều chỉnh hoạt động của tim và mạch máu một cách phù hợp.
+Câu 92. Một bệnh nhân bị đau dữ dội vùng thượng vị do viêm tụy cấp. Để giảm đau cho bệnh nhân này trong trường hợp kháng trị, bác sĩ có thể thực hiện thủ thuật phong bế hoặc cắt bỏ thần kinh nào?
+A. Các thần kinh tạng ngực (lớn và bé)
+B. Thần kinh lang thang
+C. Thần kinh hoành
+D. Các thần kinh gian sườn
+Đáp án: A
+Giải thích: Cảm giác đau từ các tạng bụng trên như tụy, gan, dạ dày được dẫn truyền bởi các sợi cảm giác đi cùng với các sợi giao cảm, chủ yếu qua các thần kinh tạng ngực (lớn và bé) để đến đám rối thân tạng rồi về tủy sống. Do đó, việc cắt hoặc phong bế các thần kinh này có thể làm gián đoạn đường truyền tín hiệu đau và là một phương pháp điều trị đau mạn tính do ung thư hoặc viêm tụy.
+Câu 93. Đau do thiếu máu cơ tim (đau thắt ngực) thường quy chiếu đến vùng ngực trái, vai trái và mặt trong cánh tay trái. Điều này là do các sợi cảm giác đau từ tim đi về các đoạn tủy nào?
+A. C1 - C4
+B. C5 - C8
+C. T1 - T5
+D. T6 - T10
+Đáp án: C
+Giải thích: Các sợi cảm giác đau từ tim đi theo các thần kinh tim giao cảm về thân giao cảm rồi qua các nhánh thông trắng để vào các đoạn tủy ngực trên, chủ yếu từ T1 đến T5. Vùng da được chi phối bởi các đoạn tủy này (đặc biệt là T1-T2) bao gồm vùng ngực và mặt trong cánh tay, giải thích cho kiểu lan kinh điển của cơn đau thắt ngực.
+Câu 94. Đám rối mạc treo tràng dưới chi phối chủ yếu cho các cấu trúc nào?
+A. Dạ dày và tá tràng
+B. Ruột non và manh tràng
+C. Đại tràng xuống, đại tràng sigma và trực tràng trên
+D. Thận và niệu quản
+Đáp án: C
+Giải thích: Đám rối mạc treo tràng dưới nằm quanh động mạch mạc treo tràng dưới, chi phối cho các cấu trúc có nguồn gốc từ ruột sau, bao gồm 1/3 xa đại tràng ngang, đại tràng xuống, đại tràng sigma và phần trên của trực tràng.
+Câu 95. Thần kinh đá sâu là gì và mang loại sợi gì?
+A. Nhánh của TK VII, mang sợi đối giao cảm.
+B. Nhánh của đám rối cảnh trong, mang sợi giao cảm sau hạch.
+C. Nhánh của TK IX, mang sợi cảm giác.
+D. Nhánh của TK V, mang sợi vận động.
+Đáp án: B
+Giải thích: Thần kinh đá sâu là một nhánh từ đám rối động mạch cảnh trong. Nó mang các sợi GIAO CẢM sau hạch (từ hạch cổ trên) đi qua lỗ rách, sau đó kết hợp với thần kinh đá lớn (mang sợi đối giao cảm từ TK VII) để tạo thành thần kinh ống chân bướm.
+Câu 96. Một bệnh nhân bị chấn thương tủy sống hoàn toàn ở mức T10. Chức năng bàng quang của bệnh nhân này sẽ như thế nào sau giai đoạn sốc tủy?
+A. Bàng quang mềm, ứ đọng nước tiểu 
+B. Bàng quang co cứng, tự động co bóp khi đầy 
+C. Hoàn toàn bình thường.
+D. Chỉ có thể đi tiểu khi rặn bụng.
+Đáp án: B
+Giải thích: Tổn thương trên mức trung tâm tiểu tiện ở tủy cùng (S2-S4) nhưng dưới các trung tâm kiểm soát ở cầu não sẽ làm mất sự kiểm soát có ý thức. Tuy nhiên, cung phản xạ tủy tại S2-S4 vẫn còn nguyên vẹn. Khi bàng quang đầy đến một ngưỡng nhất định, nó sẽ tự động kích hoạt cung phản xạ này, gây ra một cơn co bóp không kiểm soát của cơ thành bàng quang, dẫn đến tiểu tiện tự động (bàng quang phản xạ hay co cứng).
+Câu 97. Đám rối thực quản được tạo thành bởi sự tham gia của những thần kinh nào?
+A. Chỉ có hai thần kinh lang thang
+B. Chỉ có các nhánh từ thân giao cảm ngực
+C. Cả hai thần kinh lang thang và các nhánh từ thân giao cảm ngực
+D. Thần kinh hoành và thần kinh lang thang
+Đáp án: C
+Giải thích: Tương tự các đám rối tạng khác ở ngực, đám rối thực quản được hình thành bởi sự kết hợp của các sợi đối giao cảm từ hai thần kinh lang thang (tạo thành các thân lang thang trước và sau) và các sợi giao cảm từ các hạch giao cảm ngực trên.
+Câu 98. Rễ giao cảm của hạch mi có nguồn gốc từ đâu?
+A. Đám rối động mạch cảnh ngoài
+B. Đám rối động mạch cảnh trong
+C. Thần kinh mũi mi
+D. Thần kinh lệ
+Đáp án: B
+Giải thích: Các sợi giao cảm sau hạch (từ hạch cổ trên) đi lên theo đám rối động mạch cảnh trong. Một nhánh từ đám rối này sẽ tách ra, đi qua khe ổ mắt trên để trở thành rễ giao cảm của hạch mi. Các sợi này đi xuyên qua hạch mi (không synap) để đến chi phối cho cơ giãn đồng tử.
+Câu 99. Trong các đám rối ở bụng (thân tạng, mạc treo tràng), thành phần sợi giao cảm và đối giao cảm có đặc điểm gì?
+A. Giao cảm là sợi sau hạch, đối giao cảm là sợi sau hạch.
+B. Giao cảm là sợi trước hạch, đối giao cảm là sợi sau hạch.
+C. Giao cảm là sợi sau hạch, đối giao cảm là sợi trước hạch.
+D. Giao cảm là sợi trước hạch, đối giao cảm là sợi trước hạch.
+Đáp án: D
+Giải thích: Đây là một điểm giải phẫu quan trọng. Đối với các tạng bụng-chậu, cả sợi giao cảm (trong các thần kinh tạng) và sợi đối giao cảm (trong thần kinh lang thang hoặc thần kinh tạng chậu hông) đều đi đến các đám rối ở dạng sợi TRƯỚC HẠCH. Chúng sẽ synap với các nơron sau hạch tại các hạch nằm trong hoặc gần các đám rối này (hạch trước sống đối với giao cảm, hạch tận cùng đối với đối giao cảm).
+Câu 100. Một bệnh nhân bị đau túi mật (viêm túi mật cấp). Cơn đau này điển hình sẽ quy chiếu đến vùng nào?
+A. Vùng hố chậu trái
+B. Vùng quanh rốn
+C. Vùng thượng vị và lan ra hạ sườn phải, đôi khi lan lên vai phải
+D. Vùng sau lưng giữa hai xương bả vai
+Đáp án: C
+Giải thích: Cảm giác đau từ túi mật và đường mật được dẫn truyền bởi các sợi đi cùng với thần kinh tạng lớn. Tổn thương túi mật thường gây ra cơn đau quặn đặc trưng ở vùng thượng vị và lan sang hạ sườn phải. Do sự phân bố thần kinh da bì tương ứng với các phân đoạn tủy ngực, cơn đau đôi khi có thể lan lên tận vùng vai phải (đau quy chiếu).
+        `;
+
+        function parseQuizData(text) {
+            const lines = text.split('\n').map(l => l.trim()).filter(l => l);
+            const questions = [];
+            let currentQ = null;
+            let skipMode = true;
+
+            lines.forEach(line => {
+                const isOptionA = line.match(/^A[\.\)]\s*(.*)/i);
+                const isOptionB = line.match(/^B[\.\)]\s*(.*)/i);
+                const isOptionC = line.match(/^C[\.\)]\s*(.*)/i);
+                const isOptionD = line.match(/^D[\.\)]\s*(.*)/i);
+                const isOptionE = line.match(/^E[\.\)]\s*(.*)/i);
+                const isAnswer = line.match(/^Đáp án(?: đúng)?:\s*([A-E])/i);
+                const isQuestionHeader = line.match(/^Câu\s*(\d+)[^\.\:]*[\.\:]?\s*(.*)/i);
+
+                if (isQuestionHeader) {
+                    skipMode = false;
+                    let id = isQuestionHeader[1];
+                    let textPart = isQuestionHeader[2] || '';
+                    currentQ = { id: id, question: textPart, options: {}, answer: '' };
+                } else if (isAnswer) {
+                    if (currentQ) {
+                        currentQ.answer = isAnswer[1].toUpperCase();
+                        questions.push(currentQ);
+                        currentQ = null;
+                        skipMode = true; 
+                    }
+                } else if (!skipMode && currentQ) {
+                    if (isOptionA) currentQ.options['A'] = isOptionA[1].trim();
+                    else if (isOptionB) currentQ.options['B'] = isOptionB[1].trim();
+                    else if (isOptionC) currentQ.options['C'] = isOptionC[1].trim();
+                    else if (isOptionD) currentQ.options['D'] = isOptionD[1].trim();
+                    else if (isOptionE) currentQ.options['E'] = isOptionE[1].trim();
+                    // Loại bỏ các tiêu đề bảng, phần, mục không phải là nội dung câu hỏi
+                    else if (!line.match(/^(CÂU HỎI TRẮC NGHIỆM|TEAMDRCAT|Tài liệu|Phần|Mục|Bảng|\[\.\.\.)/i)) {
+                        currentQ.question += (currentQ.question ? ' ' : '') + line;
+                    }
+                }
+            });
+            return questions;
+        }
+
+        function App() {
+            const [appState, setAppState] = useState('intro');
+            const [questions, setQuestions] = useState([]);
+            const [currentIndex, setCurrentIndex] = useState(0);
+            const [answers, setAnswers] = useState({});
+            const [flagged, setFlagged] = useState(new Set());
+            const [timeRemaining, setTimeRemaining] = useState(90 * 60); 
+            const [showMatrix, setShowMatrix] = useState(false);
+            const [isPaused, setIsPaused] = useState(false);
+            
+            const scrollContainerRef = useRef(null);
+
+            useEffect(() => {
+                setQuestions(parseQuizData(rawQuizData));
+            }, []);
+
+            useEffect(() => {
+                if (appState === 'result' && scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }, [appState]);
+
+            useEffect(() => {
+                let timer;
+                if (appState === 'quiz' && !isPaused && timeRemaining > 0) {
+                    timer = setInterval(() => setTimeRemaining(p => p - 1), 1000);
+                } else if (timeRemaining <= 0 && appState === 'quiz') {
+                    setAppState('result');
+                }
+                return () => clearInterval(timer);
+            }, [appState, timeRemaining, isPaused]);
+
+            const formatTime = (seconds) => {
+                const h = Math.floor(seconds / 3600);
+                const m = Math.floor((seconds % 3600) / 60);
+                const s = seconds % 60;
+                if (h > 0) return `${h}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+                return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+            };
+
+            const startQuiz = () => {
+                setAppState('quiz');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setIsPaused(false);
+            };
+
+            const restartQuiz = () => {
+                setAppState('intro');
+                setAnswers({});
+                setFlagged(new Set());
+                setTimeRemaining(90 * 60);
+                setCurrentIndex(0);
+                setShowMatrix(false);
+                if (scrollContainerRef.current) {
+                    scrollContainerRef.current.scrollTo({ top: 0 });
+                }
+            };
+
+            const togglePause = () => { if (appState === 'quiz') setIsPaused(!isPaused); };
+
+            const handleSelectAnswer = (key) => {
+                if (answers[currentIndex] || appState !== 'quiz' || isPaused) return;
+                setAnswers(prev => ({ ...prev, [currentIndex]: key }));
+            };
+
+            const toggleFlag = () => {
+                const newFlagged = new Set(flagged);
+                if (newFlagged.has(currentIndex)) newFlagged.delete(currentIndex);
+                else newFlagged.add(currentIndex);
+                setFlagged(newFlagged);
+            };
+
+            const calculateScore = () => questions.reduce((acc, q, i) => (answers[i] === q.answer ? acc + 1 : acc), 0);
+
+            const getEncouragement = () => {
+                if(questions.length === 0) return null;
+                const score = calculateScore();
+                const percent = score / questions.length;
+                if (percent >= 0.9) return { title: "Cân Bằng Hoàn Hảo!", text: "Xuất sắc! Các tín hiệu nội tạng của bạn vô cùng hoàn hảo. Kiến thức hệ thần kinh tự chủ cực vững vàng!", icon: "fa-yin-yang", color: "text-emerald-700 bg-emerald-100 border-emerald-300" };
+                if (percent >= 0.7) return { title: "Điều Hòa Tốt!", text: "Rất tốt! Khả năng ghi nhớ và xử lý thông tin tại hạch giao cảm của bạn rất ấn tượng. Cố lên nhé!", icon: "fa-stethoscope", color: "text-blue-600 bg-blue-50 border-blue-200" };
+                if (percent >= 0.5) return { title: "Cần Củng Cố Đám Rối!", text: "Kiến thức về các đám rối và chức năng hệ tự chủ khá phức tạp. Hãy ôn lại bài một chút nhé!", icon: "fa-book-medical", color: "text-orange-500 bg-orange-50 border-orange-200" };
+                return { title: "Tín Hiệu Bị Mất Cân Bằng!", text: "Đừng nản chí! Hãy xem lại phần giải thích để khơi thông lại các luồng thông tin và làm lại bài!", icon: "fa-notes-medical", color: "text-red-500 bg-red-50 border-red-200" };
+            };
+
+            if (appState === 'intro') {
+                return (
+                    <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+                        <div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                            <div className="bg-emerald-600 p-10 flex flex-col items-center text-white text-center">
+                                <div className="bg-white/20 p-5 rounded-full mb-5 shadow-inner"><i className="fa-solid fa-yin-yang text-5xl text-white"></i></div>
+                                <h1 className="text-3xl md:text-4xl font-extrabold uppercase tracking-tight mb-2">Hệ Thần Kinh Tự Chủ</h1>
+                                <p className="text-emerald-100 text-lg font-medium opacity-90 tracking-wide">TÀI LIỆU ĐƯỢC BIÊN SOẠN BỞI TEAMDRCAT</p>
+                            </div>
+                            <div className="p-10">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                        <div className="bg-emerald-100 p-3 rounded-xl text-emerald-600"><i className="fa-solid fa-list-check text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-500 font-bold uppercase">Tổng câu hỏi</p><p className="text-2xl font-black text-slate-800">{questions.length}</p></div>
+                                    </div>
+                                    <div className="flex items-center gap-4 bg-slate-50 p-5 rounded-2xl border border-slate-200 shadow-sm">
+                                        <div className="bg-orange-100 p-3 rounded-xl text-orange-600"><i className="fa-regular fa-clock text-2xl"></i></div>
+                                        <div><p className="text-xs text-slate-500 font-bold uppercase">Thời gian</p><p className="text-2xl font-black text-slate-800">90 Phút</p></div>
+                                    </div>
+                                </div>
+                                <div className="bg-emerald-50 rounded-2xl p-6 mb-10 border border-emerald-200 flex items-start gap-4 text-emerald-800">
+                                    <i className="fa-solid fa-circle-exclamation shrink-0 mt-1 text-xl"></i>
+                                    <div className="text-sm leading-relaxed">
+                                        <p className="font-bold mb-1">Hướng dẫn làm bài:</p>
+                                        <ul className="list-disc pl-5 space-y-1">
+                                            <li>Kết quả đúng/sai sẽ hiển thị <strong className="text-emerald-900">ngay lập tức</strong> khi chọn.</li>
+                                            <li>Khi đã chọn, bạn <strong className="text-emerald-900">không thể thay đổi</strong> đáp án của câu đó.</li>
+                                            <li>Sử dụng nút <strong className="text-emerald-900">Đánh dấu cờ</strong> để lưu lại những câu khó.</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <button onClick={startQuiz} className="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xl font-bold py-5 rounded-2xl transition-all shadow-lg hover:shadow-emerald-600/40 flex items-center justify-center gap-3 uppercase tracking-wide">
+                                    <i className="fa-solid fa-play text-xl"></i> Bắt đầu làm bài
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                );
+            }
+
+            const currentQ = questions[currentIndex];
+            const hasAnsweredCurrent = !!answers[currentIndex];
+            const msg = getEncouragement();
+
+            return (
+                <div className="min-h-screen bg-slate-50 flex flex-col md:flex-row">
+                    {showMatrix && <div className="fixed inset-0 bg-slate-900/60 z-20 md:hidden backdrop-blur-sm" onClick={() => setShowMatrix(false)}></div>}
+                    
+                    <aside className={`fixed md:sticky top-0 right-0 h-screen w-[360px] md:w-[450px] bg-white border-l border-slate-200 z-30 flex flex-col transition-transform duration-300 ${showMatrix ? 'translate-x-0' : 'translate-x-full md:translate-x-0'} md:order-2 shadow-2xl md:shadow-none`}>
+                        <div className="p-6 border-b flex justify-between items-center bg-white sticky top-0">
+                            <h2 className="font-black text-slate-800 flex items-center gap-2 uppercase tracking-tighter text-lg"><i className="fa-solid fa-book-open text-xl text-emerald-600"></i> Danh sách câu hỏi</h2>
+                            <button className="md:hidden text-slate-400 p-2 bg-slate-100 rounded-full hover:bg-slate-200 transition-colors" onClick={() => setShowMatrix(false)}><i className="fa-solid fa-xmark text-xl"></i></button>
+                        </div>
+                        <div className="flex-1 overflow-y-auto p-6 custom-scrollbar grid grid-cols-6 gap-3 content-start">
+                            {questions.map((q, i) => {
+                                let style = "bg-slate-50 text-slate-400 border-slate-200";
+                                if (!!answers[i]) style = answers[i] === questions[i].answer ? "bg-emerald-100 text-emerald-700 border-emerald-300" : "bg-red-100 text-red-700 border-red-300";
+                                if (currentIndex === i && appState !== 'review') style += " ring-2 ring-emerald-500 ring-offset-2";
+                                if (flagged.has(i)) style += " !border-orange-400 !bg-orange-50 text-orange-600";
+                                return (
+                                    <button key={i} onClick={() => { if (appState === 'review') { document.getElementById(`review-q-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }); } else { setCurrentIndex(i); } if(window.innerWidth < 768) setShowMatrix(false); }} className={`h-12 w-full rounded-xl text-sm font-extrabold border-2 transition-all relative flex items-center justify-center hover:brightness-95 ${style}`}>
+                                        {i + 1}
+                                        {flagged.has(i) && <div className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 bg-orange-500 rounded-full border-2 border-white shadow-sm"></div>}
+                                    </button>
+                                );
+                            })}
+                        </div>
+                        <div className="p-6 border-t bg-slate-50">
+                            {appState === 'quiz' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-emerald-800 transition-colors"><i className="fa-solid fa-paper-plane text-lg"></i> Nộp bài</button>
+                            ) : appState === 'review' ? (
+                                <button onClick={() => setAppState('result')} className="w-full bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-lg flex items-center justify-center gap-2 uppercase tracking-wider hover:bg-emerald-800 transition-colors"><i className="fa-solid fa-arrow-left text-lg"></i> Về bảng điểm</button>
+                            ) : (
+                                <button onClick={restartQuiz} className="w-full bg-emerald-600 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-emerald-700 transition-colors"><i className="fa-solid fa-rotate-right text-lg"></i> Làm lại từ đầu</button>
+                            )}
+                        </div>
+                    </aside>
+
+                    <main className="flex-1 flex flex-col h-screen md:order-1 overflow-hidden">
+                        <header className="bg-white border-b px-6 py-4 flex items-center justify-between sticky top-0 z-10 shadow-sm">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center text-white shadow-lg shadow-emerald-200"><i className="fa-solid fa-yin-yang text-2xl"></i></div>
+                                <div className="hidden sm:block"><h1 className="text-sm font-black text-slate-800 uppercase tracking-tight">Hệ Thần Kinh Tự Chủ</h1><p className="text-[11px] text-slate-500 font-bold uppercase tracking-widest">Tài liệu bởi TeamDrCat</p></div>
+                            </div>
+                            <div className="flex items-center gap-4">
+                                {appState === 'quiz' && (
+                                    <React.Fragment>
+                                        <div className={`px-5 py-2.5 rounded-2xl font-mono text-xl font-black border-2 flex items-center gap-2 ${timeRemaining < 300 ? 'bg-red-50 border-red-200 text-red-600 animate-pulse' : 'bg-slate-50 border-slate-200 text-slate-700'}`}>
+                                            <i className="fa-regular fa-clock text-xl"></i> {formatTime(timeRemaining)}
+                                        </div>
+                                        <button onClick={togglePause} className="p-3 bg-slate-100 rounded-2xl hover:bg-slate-200 transition-colors text-emerald-600">
+                                            {isPaused ? <i className="fa-solid fa-play text-xl"></i> : <i className="fa-solid fa-pause text-xl"></i>}
+                                        </button>
+                                    </React.Fragment>
+                                )}
+                                {appState === 'review' && <div className="px-5 py-2.5 rounded-2xl font-bold bg-orange-100 text-orange-700 flex items-center gap-2"><i className="fa-solid fa-eye text-lg"></i> <span className="hidden sm:inline">Chế độ xem lại</span></div>}
+                                <button className="md:hidden bg-slate-100 text-emerald-600 px-4 py-3 font-bold rounded-2xl flex items-center gap-2" onClick={() => setShowMatrix(true)}><i className="fa-solid fa-bars text-lg"></i></button>
+                            </div>
+                        </header>
+
+                        <div ref={scrollContainerRef} className="flex-1 overflow-y-auto p-4 md:p-8 custom-scrollbar">
+                            <div className="max-w-4xl mx-auto w-full pb-8">
+                                {isPaused ? (
+                                    <div className="bg-white rounded-3xl p-16 text-center shadow-xl border border-slate-100 animate-in fade-in zoom-in duration-300 mt-10">
+                                        <div className="w-24 h-24 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-8"><i className="fa-solid fa-pause text-5xl"></i></div>
+                                        <h2 className="text-3xl font-black text-slate-800 mb-4">Bài thi đang tạm dừng</h2>
+                                        <button onClick={togglePause} className="bg-emerald-600 text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-lg shadow-emerald-200 hover:bg-emerald-700 transition-all">Tiếp tục ngay</button>
+                                    </div>
+                                ) : appState === 'result' ? (
+                                    <div className="space-y-8 animate-in slide-in-from-bottom-8 duration-500 mt-4">
+                                        <div className="bg-white p-10 md:p-12 rounded-[2rem] text-center shadow-xl border border-slate-100 relative overflow-hidden">
+                                            <div className="absolute top-0 left-0 w-full h-2 bg-emerald-500"></div>
+                                            <div className="w-24 h-24 bg-emerald-500 text-white rounded-full flex items-center justify-center text-5xl mx-auto mb-6 shadow-lg border-4 border-emerald-50"><i className="fa-solid fa-shield-halved text-4xl"></i></div>
+                                            <h2 className="text-3xl font-black text-slate-800 mb-6">Hoàn thành bài test!</h2>
+                                            {msg && <div className={`p-6 rounded-2xl border mb-8 flex flex-col items-center gap-2 ${msg.color}`}><i className={`fa-solid ${msg.icon} text-4xl mb-1 opacity-80`}></i><h3 className="text-xl font-black uppercase tracking-wide">{msg.title}</h3><p className="text-base font-medium opacity-90 max-w-lg">{msg.text}</p></div>}
+                                            <div className="flex flex-col items-center gap-1 mb-8"><div className="flex items-baseline gap-2"><span className="text-7xl font-black text-slate-900 tracking-tighter">{calculateScore()}</span><span className="text-2xl font-bold text-slate-300">/ {questions.length}</span></div><p className="text-slate-400 font-bold uppercase tracking-widest text-xs">Điểm số của bạn</p></div>
+                                            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
+                                                <div className="bg-emerald-50 p-3 rounded-xl border border-emerald-100"><p className="text-[10px] font-black text-emerald-600 uppercase mb-1">Đúng</p><p className="text-xl font-black text-emerald-700">{calculateScore()}</p></div>
+                                                <div className="bg-red-50 p-3 rounded-xl border border-red-100"><p className="text-[10px] font-black text-red-600 uppercase mb-1">Sai</p><p className="text-xl font-black text-red-700">{Object.keys(answers).length - calculateScore()}</p></div>
+                                                <div className="bg-slate-50 p-3 rounded-xl border border-slate-200"><p className="text-[10px] font-black text-slate-500 uppercase mb-1">Bỏ qua</p><p className="text-xl font-black text-slate-600">{questions.length - Object.keys(answers).length}</p></div>
+                                                <div className="bg-orange-50 p-3 rounded-xl border border-orange-100"><p className="text-[10px] font-black text-orange-600 uppercase mb-1">Cờ</p><p className="text-xl font-black text-orange-700">{flagged.size}</p></div>
+                                            </div>
+                                            <button onClick={restartQuiz} className="w-full bg-slate-900 hover:bg-slate-800 text-white text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all shadow-lg hover:shadow-slate-500/30 uppercase tracking-wide mb-3"><i className="fa-solid fa-rotate-right text-xl"></i> Làm lại bài test</button>
+                                            <button onClick={() => { setAppState('review'); setCurrentIndex(0); }} className="w-full bg-emerald-100 hover:bg-emerald-200 text-emerald-700 text-lg font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all uppercase tracking-wide"><i className="fa-solid fa-eye text-xl"></i> Xem lại bài làm</button>
+                                        </div>
+                                    </div>
+                                ) : appState === 'review' ? (
+                                    <div className="space-y-6 animate-in fade-in duration-300">
+                                        <div className="bg-orange-50 p-4 rounded-2xl border border-orange-200 flex items-center justify-between shadow-sm sticky top-0 z-20"><h2 className="text-lg font-black text-orange-800 uppercase tracking-tight"><i className="fa-solid fa-list-check mr-2"></i> Danh sách tất cả câu hỏi</h2></div>
+                                        {questions.length > 0 ? questions.map((q, index) => {
+                                            const isSelected = !!answers[index];
+                                            const isCorrect = answers[index] === q.answer;
+                                            return (
+                                                <div key={index} id={`review-q-${index}`} className={`bg-white rounded-[1.5rem] shadow-sm border-2 p-6 md:p-8 relative overflow-hidden ${isSelected ? (isCorrect ? 'border-emerald-200' : 'border-red-200') : 'border-slate-200'}`}>
+                                                    <div className="flex justify-between items-center mb-6">
+                                                        <div className="flex items-center gap-3">
+                                                            <span className={`px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest text-white shadow-sm ${isSelected ? (isCorrect ? 'bg-emerald-500' : 'bg-red-500') : 'bg-slate-400'}`}>Câu {q.id}</span>
+                                                            {isSelected ? (isCorrect ? <span className="text-emerald-600 font-bold text-sm"><i className="fa-solid fa-check mr-1"></i>Đúng</span> : <span className="text-red-600 font-bold text-sm"><i className="fa-solid fa-xmark mr-1"></i>Sai</span>) : <span className="text-slate-500 font-bold text-sm"><i className="fa-solid fa-minus mr-1"></i>Chưa trả lời</span>}
+                                                        </div>
+                                                    </div>
+                                                    <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{q.question}</h3>
+                                                    <div className="grid gap-3">
+                                                        {['A', 'B', 'C', 'D', 'E'].map(key => {
+                                                            const label = q.options[key];
+                                                            if (!label) return null;
+                                                            const isUserChoice = answers[index] === key;
+                                                            const isCorrectOption = q.answer === key;
+                                                            let stateStyle = "border-slate-200 bg-slate-50 text-slate-500 opacity-70 grayscale";
+                                                            if (isCorrectOption) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm ring-1 ring-emerald-500";
+                                                            else if (isUserChoice) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            return (
+                                                                <div key={key} className={`w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 relative ${stateStyle}`}>
+                                                                    <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 ${isCorrectOption ? 'bg-emerald-500 text-white border-emerald-500' : isUserChoice ? 'bg-red-500 text-white border-red-500' : 'bg-white text-slate-500 border-2 border-slate-200'}`}>{key}</span>
+                                                                    <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                    {isCorrectOption && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                    {isUserChoice && !isCorrectOption && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                </div>
+                                                            );
+                                                        })}
+                                                    </div>
+                                                </div>
+                                            );
+                                        }) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Vui lòng dán toàn bộ nội dung file Word vào biến <b>rawQuizData</b> trong mã nguồn.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                ) : (
+                                    <div className="space-y-4">
+                                        {questions.length > 0 ? (
+                                            <div className="bg-white rounded-[1.5rem] shadow-sm border border-slate-200 p-6 md:p-8 relative overflow-hidden">
+                                                <div className="flex justify-between items-center mb-6">
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="bg-emerald-600 text-white px-4 py-1.5 rounded-lg text-xs font-black uppercase tracking-widest shadow-sm">Câu {currentQ?.id}</span>
+                                                        <span className="text-slate-400 font-bold text-xs tracking-widest uppercase">/ {questions.length}</span>
+                                                    </div>
+                                                    <button onClick={toggleFlag} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${flagged.has(currentIndex) ? 'bg-orange-50 border-orange-400 text-orange-600' : 'bg-white border-slate-200 text-slate-400 hover:text-slate-600'}`}><i className="fa-solid fa-flag text-sm"></i><span className="hidden sm:inline">Đánh dấu</span></button>
+                                                </div>
+                                                <h3 className="text-lg md:text-xl font-bold text-slate-800 leading-snug mb-6">{currentQ?.question}</h3>
+                                                <div className="grid gap-3">
+                                                    {['A', 'B', 'C', 'D', 'E'].map(key => {
+                                                        const label = currentQ?.options[key];
+                                                        if (!label) return null;
+                                                        const isSelected = answers[currentIndex] === key;
+                                                        const isCorrect = currentQ.answer === key;
+                                                        const showAnswerState = hasAnsweredCurrent;
+                                                        let stateStyle = "border-slate-200 bg-white hover:border-emerald-300 hover:bg-emerald-50/50";
+                                                        if (showAnswerState) {
+                                                            if (isCorrect) stateStyle = "bg-emerald-50 border-emerald-500 text-emerald-800 shadow-sm";
+                                                            else if (isSelected) stateStyle = "bg-red-50 border-red-500 text-red-800 shadow-sm";
+                                                            else stateStyle = "opacity-50 border-slate-100 bg-slate-50 grayscale";
+                                                        }
+                                                        return (
+                                                            <button key={key} onClick={() => handleSelectAnswer(key)} disabled={showAnswerState} className={`group w-full p-4 rounded-xl border-2 text-left flex items-center gap-4 option-transition relative ${stateStyle}`}>
+                                                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-base shrink-0 transition-all ${showAnswerState ? (isCorrect ? 'bg-emerald-500 text-white border-emerald-500' : isSelected ? 'bg-red-500 text-white border-red-500' : 'bg-slate-200 text-slate-400 border-slate-200') : 'bg-white text-slate-500 border-2 border-slate-200 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600'}`}>{key}</span>
+                                                                <span className="text-base font-medium leading-normal flex-1 pr-8">{label}</span>
+                                                                {showAnswerState && isCorrect && <i className="fa-solid fa-circle-check text-2xl text-emerald-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                                {showAnswerState && isSelected && !isCorrect && <i className="fa-solid fa-circle-xmark text-2xl text-red-500 absolute right-4 top-1/2 -translate-y-1/2"></i>}
+                                                            </button>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="bg-red-50 text-red-600 p-8 rounded-2xl text-center border-2 border-red-200 mt-10">
+                                                <i className="fa-solid fa-triangle-exclamation text-4xl mb-3"></i>
+                                                <h3 className="text-xl font-bold">Chưa có dữ liệu câu hỏi</h3>
+                                                <p className="mt-2">Đang nạp dữ liệu. Vui lòng kiểm tra mã nguồn (index.html) xem biến <b>rawQuizData</b> đã được nạp chưa.</p>
+                                            </div>
+                                        )}
+
+                                        {questions.length > 0 && (
+                                            <div className="flex items-center justify-between gap-4 pt-4 pb-20 md:pb-4">
+                                                <button onClick={() => setCurrentIndex(p => Math.max(0, p - 1))} disabled={currentIndex === 0} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-500 hover:text-slate-800 disabled:opacity-0 transition-all flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><i className="fa-solid fa-chevron-left text-sm"></i> <span className="hidden sm:inline">Câu trước</span></button>
+                                                <button onClick={() => setCurrentIndex(p => Math.min(questions.length - 1, p + 1))} disabled={currentIndex === questions.length - 1} className="flex-1 bg-white border border-slate-200 px-6 py-3.5 rounded-xl font-bold text-slate-800 hover:bg-slate-50 hover:border-slate-300 transition-all shadow-sm flex items-center justify-center gap-2 uppercase tracking-wide text-xs"><span className="hidden sm:inline">Câu tiếp</span> <i className="fa-solid fa-chevron-right text-sm"></i></button>
+                                            </div>
+                                        )}
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+                    </main>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
